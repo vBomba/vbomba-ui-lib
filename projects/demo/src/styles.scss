@@ -55,7 +55,9 @@ body.app-dark-theme
 
 html,
 body {
-  background: var(--vb-color-surface-canvas);
+  background-color: var(--vb-color-surface-canvas);
+  background-image: var(--vb-color-surface-canvas-glow, none);
+  background-attachment: fixed;
   color: var(--vb-color-text-primary);
 }
 

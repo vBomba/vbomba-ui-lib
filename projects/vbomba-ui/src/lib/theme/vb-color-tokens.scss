@@ -12,6 +12,16 @@
   /* ——— Primitives (theme-independent) ——— */
   --vb-palette-white: #ffffff;
   --vb-palette-black: #000000;
+  --vb-palette-glass-rgb: 255, 255, 255;
+
+  /* Light atmosphere — cool mist (glass reads against soft color washes). */
+  --vb-palette-mist-50: #f7f9fb;
+  --vb-palette-mist-100: #f0f3f6;
+  --vb-palette-mist-200: #e6ebf0;
+  --vb-palette-ink-900: #14212b;
+  --vb-palette-ink-600: #5a6673;
+  --vb-palette-sky-200-rgb: 168, 198, 220;
+  --vb-palette-mint-200-rgb: 170, 210, 196;
 
   --vb-palette-neutral-100: #f4f4f5;
   --vb-palette-neutral-200: #f9fafb;
@@ -20,17 +30,18 @@
   --vb-palette-neutral-900: #18181b;
   --vb-palette-zinc-800: #27272a;
 
-  --vb-palette-green-600: #0f9d58;
-  --vb-palette-green-700: #0b7d45;
-  --vb-palette-green-500-rgb: 15, 157, 88;
+  --vb-palette-green-400: #34d399;
+  --vb-palette-green-500: #10b981;
+  --vb-palette-green-600: #0d9a62;
+  --vb-palette-green-700: #0a7d4f;
+  --vb-palette-green-400-rgb: 52, 211, 153;
+  --vb-palette-green-500-rgb: 16, 185, 129;
 
+  /* Secondary accent (chatbot / rare highlights) — not the theme brand. */
   --vb-palette-violet-400: #a78bfa;
   --vb-palette-violet-500: #8b5cf6;
   --vb-palette-violet-400-rgb: 167, 139, 250;
   --vb-palette-violet-500-rgb: 139, 92, 246;
-  /* Dark theme filled buttons use deeper violet than text/accent states. */
-  --vb-palette-violet-filled: #6d28d9;
-  --vb-palette-violet-filled-strong: #5b21b6;
 
   --vb-palette-red-800: #c62828;
   --vb-palette-red-800-rgb: 198, 40, 40;
@@ -40,31 +51,55 @@
   --vb-palette-amber-500: #f59e0b;
   --vb-palette-amber-500-rgb: 245, 158, 11;
 
-  --vb-palette-night-900: #111217;
-  --vb-palette-night-800: #171922;
-  --vb-palette-night-700: #1f2230;
-  --vb-palette-night-border: #2b2f3f;
-  --vb-palette-night-text-muted: #b1b1bc;
+  /* Dark stage — cool ink slate (same family as light mist/ink), not purple night. */
+  --vb-palette-night-900: #0f1418;
+  --vb-palette-night-800: #151b21;
+  --vb-palette-night-700: #1c242c;
+  --vb-palette-night-border: #2a333c;
+  --vb-palette-night-text-muted: #9aa5b0;
+  --vb-palette-night-900-rgb: 15, 20, 24;
+  --vb-palette-night-800-rgb: 21, 27, 33;
+  --vb-palette-night-700-rgb: 28, 36, 44;
 
-  --vb-palette-shadow-rgb: 24, 24, 27;
+  --vb-palette-shadow-rgb: 20, 33, 43;
   --vb-palette-shadow-soft-rgb: 0, 0, 0;
 
-  /* Shadows (primitives; opacity can be tuned per theme via semantics if needed) */
   --vb-palette-elevated-surface: #fafafa;
 
-  /* ——— Semantics: light defaults ——— */
-  --vb-color-surface-canvas: var(--vb-palette-neutral-100);
-  --vb-color-surface-default: var(--vb-palette-white);
-  --vb-color-surface-muted: var(--vb-palette-neutral-200);
-  --vb-color-surface-elevated: var(--vb-palette-elevated-surface);
+  /* ——— Semantics: light defaults (frosted glass) ——— */
+  --vb-color-surface-canvas: var(--vb-palette-mist-100);
+  --vb-color-surface-canvas-glow:
+    radial-gradient(
+      ellipse 95% 65% at 0% -8%,
+      rgba(var(--vb-palette-mint-200-rgb), 0.18),
+      transparent 58%
+    ),
+    radial-gradient(
+      ellipse 80% 55% at 100% 0%,
+      rgba(var(--vb-palette-sky-200-rgb), 0.14),
+      transparent 54%
+    ),
+    linear-gradient(
+      165deg,
+      var(--vb-palette-mist-50) 0%,
+      var(--vb-palette-mist-100) 58%,
+      var(--vb-palette-mist-200) 100%
+    );
 
-  --vb-color-text-primary: var(--vb-palette-neutral-900);
-  --vb-color-text-muted: var(--vb-palette-neutral-700);
+  --vb-color-surface-default: rgba(var(--vb-palette-glass-rgb), 0.62);
+  --vb-color-surface-muted: rgba(var(--vb-palette-glass-rgb), 0.4);
+  --vb-color-surface-elevated: rgba(var(--vb-palette-glass-rgb), 0.74);
+  --vb-color-surface-glass: rgba(var(--vb-palette-glass-rgb), 0.48);
+  --vb-color-surface-glass-strong: rgba(var(--vb-palette-glass-rgb), 0.7);
+
+  --vb-color-text-primary: var(--vb-palette-ink-900);
+  --vb-color-text-muted: var(--vb-palette-ink-600);
   --vb-color-text-on-action-primary: var(--vb-palette-white);
   --vb-color-text-on-action-destructive: var(--vb-palette-white);
   --vb-color-text-on-elevated: var(--vb-palette-green-600);
 
-  --vb-color-border-default: var(--vb-palette-neutral-300);
+  --vb-color-border-default: rgba(20, 33, 43, 0.1);
+  --vb-color-border-glass: rgba(255, 255, 255, 0.58);
 
   --vb-color-action-primary: var(--vb-palette-green-600);
   --vb-color-action-primary-strong: var(--vb-palette-green-700);
@@ -72,80 +107,240 @@
   --vb-color-action-button-strong: var(--vb-color-action-primary-strong);
   --vb-color-action-destructive: var(--vb-palette-red-800);
 
-  --vb-color-text-outlined-button: var(--vb-palette-zinc-800);
+  --vb-color-text-outlined-button: var(--vb-palette-ink-900);
 
-  --vb-color-effect-ring-focus: rgba(var(--vb-palette-green-500-rgb), 0.2);
+  --vb-color-effect-ring-focus: rgba(var(--vb-palette-green-500-rgb), 0.22);
+  --vb-color-effect-blur: 22px;
+  --vb-color-effect-blur-strong: 32px;
+  --vb-color-effect-glass-inset: inset 0 1px 0 rgba(255, 255, 255, 0.78);
 
-  --vb-color-effect-shadow-xs: 0 1px 2px rgba(var(--vb-palette-shadow-rgb), 0.1);
+  --vb-color-effect-shadow-xs: 0 1px 2px rgba(var(--vb-palette-shadow-rgb), 0.06);
   --vb-color-effect-shadow-card:
-    0 1px 2px rgba(var(--vb-palette-shadow-rgb), 0.06),
-    0 2px 8px rgba(var(--vb-palette-green-500-rgb), 0.07);
+    0 1px 2px rgba(var(--vb-palette-shadow-rgb), 0.04),
+    0 10px 28px rgba(var(--vb-palette-shadow-rgb), 0.08),
+    0 0 0 1px rgba(255, 255, 255, 0.42);
   --vb-color-effect-shadow-card-hover:
-    0 4px 14px rgba(var(--vb-palette-shadow-rgb), 0.09),
-    0 10px 24px rgba(var(--vb-palette-green-500-rgb), 0.12);
+    0 8px 22px rgba(var(--vb-palette-shadow-rgb), 0.09),
+    0 18px 40px rgba(var(--vb-palette-green-500-rgb), 0.14),
+    0 0 0 1px rgba(255, 255, 255, 0.5);
 
-  --vb-radius-md: 10px;
-  --vb-radius-control: 10px;
+  --vb-radius-md: 14px;
+  --vb-radius-control: 12px;
 
   /* Native fields */
-  --vb-radius-input: 8px;
+  --vb-radius-input: 10px;
   --vb-input-min-height: 38px;
   --vb-input-padding-y: 0.4rem;
   --vb-input-padding-x: 0.65rem;
-  --vb-color-surface-input: var(--vb-color-surface-muted);
+  --vb-color-surface-input: rgba(var(--vb-palette-glass-rgb), 0.5);
+  --vb-color-effect-edge-highlight: rgba(255, 255, 255, 0.45);
+  --vb-color-effect-edge-shade: rgba(20, 33, 43, 0.08);
+
+  /* Shell regions — keep header / nav / main visually distinct. */
+  --vb-color-surface-shell-header: rgba(var(--vb-palette-glass-rgb), 0.82);
+  --vb-color-surface-shell-header-glow: linear-gradient(
+    180deg,
+    rgba(var(--vb-palette-glass-rgb), 0.28) 0%,
+    transparent 80%
+  );
+  --vb-color-surface-shell-nav: color-mix(
+    in srgb,
+    var(--vb-palette-mist-200) 28%,
+    rgba(var(--vb-palette-glass-rgb), 0.62)
+  );
+  --vb-color-surface-shell-nav-glow: none;
+  --vb-color-surface-shell-main: transparent;
 }
 
 body.app-light-theme {
-  --vb-color-surface-canvas: var(--vb-palette-neutral-100);
-  --vb-color-surface-default: var(--vb-palette-white);
-  --vb-color-surface-muted: var(--vb-palette-neutral-200);
-  --vb-color-surface-input: var(--vb-color-surface-muted);
-  --vb-color-text-primary: var(--vb-palette-neutral-900);
-  --vb-color-text-muted: var(--vb-palette-neutral-700);
-  --vb-color-border-default: var(--vb-palette-neutral-300);
+  --vb-color-surface-canvas: var(--vb-palette-mist-100);
+  --vb-color-surface-canvas-glow:
+    radial-gradient(
+      ellipse 95% 65% at 0% -8%,
+      rgba(var(--vb-palette-mint-200-rgb), 0.18),
+      transparent 58%
+    ),
+    radial-gradient(
+      ellipse 80% 55% at 100% 0%,
+      rgba(var(--vb-palette-sky-200-rgb), 0.14),
+      transparent 54%
+    ),
+    linear-gradient(
+      165deg,
+      var(--vb-palette-mist-50) 0%,
+      var(--vb-palette-mist-100) 58%,
+      var(--vb-palette-mist-200) 100%
+    );
+
+  --vb-color-surface-default: rgba(var(--vb-palette-glass-rgb), 0.62);
+  --vb-color-surface-muted: rgba(var(--vb-palette-glass-rgb), 0.4);
+  --vb-color-surface-elevated: rgba(var(--vb-palette-glass-rgb), 0.74);
+  --vb-color-surface-glass: rgba(var(--vb-palette-glass-rgb), 0.48);
+  --vb-color-surface-glass-strong: rgba(var(--vb-palette-glass-rgb), 0.7);
+  --vb-color-surface-input: rgba(var(--vb-palette-glass-rgb), 0.55);
+
+  --vb-color-text-primary: var(--vb-palette-ink-900);
+  --vb-color-text-muted: var(--vb-palette-ink-600);
+  --vb-color-text-outlined-button: var(--vb-palette-ink-900);
+
+  --vb-color-border-default: rgba(20, 33, 43, 0.09);
+  --vb-color-border-glass: rgba(255, 255, 255, 0.62);
 
   --vb-color-action-primary: var(--vb-palette-green-600);
   --vb-color-action-primary-strong: var(--vb-palette-green-700);
   --vb-color-action-button: var(--vb-color-action-primary);
   --vb-color-action-button-strong: var(--vb-color-action-primary-strong);
-  --vb-color-effect-ring-focus: rgba(var(--vb-palette-green-500-rgb), 0.2);
+  --vb-color-effect-ring-focus: rgba(var(--vb-palette-green-500-rgb), 0.22);
+  --vb-color-effect-blur: 20px;
+  --vb-color-effect-blur-strong: 28px;
+  --vb-color-effect-glass-inset: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --vb-color-effect-edge-highlight: rgba(255, 255, 255, 0.5);
+  --vb-color-effect-edge-shade: rgba(20, 33, 43, 0.07);
 
+  --vb-color-effect-shadow-xs: 0 1px 2px rgba(var(--vb-palette-shadow-rgb), 0.05);
   --vb-color-effect-shadow-card:
-    0 1px 2px rgba(var(--vb-palette-shadow-rgb), 0.06),
-    0 2px 8px rgba(var(--vb-palette-green-500-rgb), 0.07);
+    0 1px 2px rgba(var(--vb-palette-shadow-rgb), 0.04),
+    0 10px 26px rgba(var(--vb-palette-shadow-rgb), 0.07),
+    0 0 0 1px rgba(255, 255, 255, 0.45);
   --vb-color-effect-shadow-card-hover:
-    0 4px 14px rgba(var(--vb-palette-shadow-rgb), 0.09),
-    0 10px 24px rgba(var(--vb-palette-green-500-rgb), 0.12);
+    0 8px 22px rgba(var(--vb-palette-shadow-rgb), 0.08),
+    0 16px 36px rgba(var(--vb-palette-green-500-rgb), 0.1),
+    0 0 0 1px rgba(255, 255, 255, 0.55);
+
+  --vb-color-surface-shell-header: rgba(var(--vb-palette-glass-rgb), 0.82);
+  --vb-color-surface-shell-header-glow: linear-gradient(
+    180deg,
+    rgba(var(--vb-palette-glass-rgb), 0.28) 0%,
+    transparent 80%
+  );
+  --vb-color-surface-shell-nav: color-mix(
+    in srgb,
+    var(--vb-palette-mist-200) 28%,
+    rgba(var(--vb-palette-glass-rgb), 0.62)
+  );
+  --vb-color-surface-shell-nav-glow: none;
+  --vb-color-surface-shell-main: transparent;
+
+  --vb-radius-md: 14px;
+  --vb-radius-control: 12px;
+  --vb-radius-input: 10px;
 }
 
 body.app-dark-theme {
+  /* Cool ink stage — mint/sky atmosphere mirrors light; brand stays green (no violet swap). */
   --vb-color-surface-canvas: var(--vb-palette-night-900);
-  --vb-color-surface-default: var(--vb-palette-night-800);
-  --vb-color-surface-muted: var(--vb-palette-night-700);
-  --vb-color-surface-input: color-mix(in srgb, var(--vb-color-surface-muted) 52%, #3d435c 48%);
-  --vb-color-surface-elevated: color-mix(
-    in srgb,
-    var(--vb-color-surface-default) 55%,
-    var(--vb-color-surface-muted) 45%
-  );
+  --vb-color-surface-canvas-glow:
+    radial-gradient(
+      ellipse 90% 58% at 6% -10%,
+      rgba(var(--vb-palette-mint-200-rgb), 0.06),
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse 70% 48% at 100% 0%,
+      rgba(var(--vb-palette-sky-200-rgb), 0.04),
+      transparent 52%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--vb-palette-night-900) 88%, white 12%) 0%,
+      var(--vb-palette-night-900) 52%,
+      color-mix(in srgb, var(--vb-palette-night-900) 96%, black 4%) 100%
+    );
 
-  --vb-color-text-primary: var(--vb-palette-neutral-100);
+  /* Lighter frost so backdrop shows through; rim + blur carry the glass read. */
+  --vb-color-surface-default: rgba(var(--vb-palette-night-700-rgb), 0.52);
+  --vb-color-surface-muted: rgba(var(--vb-palette-night-800-rgb), 0.4);
+  --vb-color-surface-input: rgba(var(--vb-palette-night-700-rgb), 0.48);
+  --vb-color-surface-elevated: rgba(var(--vb-palette-night-700-rgb), 0.7);
+  --vb-color-surface-glass: rgba(var(--vb-palette-night-800-rgb), 0.45);
+  --vb-color-surface-glass-strong: rgba(var(--vb-palette-night-700-rgb), 0.74);
+
+  --vb-color-text-primary: #e6edf1;
   --vb-color-text-muted: var(--vb-palette-night-text-muted);
-  --vb-color-text-on-elevated: var(--vb-palette-violet-400);
+  --vb-color-text-on-elevated: #6bcf9f;
   --vb-color-text-outlined-button: var(--vb-color-text-primary);
 
-  --vb-color-border-default: var(--vb-palette-night-border);
+  --vb-color-border-default: rgba(230, 237, 241, 0.11);
+  --vb-color-border-glass: rgba(230, 237, 241, 0.18);
 
-  --vb-color-action-primary: var(--vb-palette-violet-400);
-  --vb-color-action-primary-strong: var(--vb-palette-violet-500);
-  --vb-color-action-button: var(--vb-palette-violet-filled);
-  --vb-color-action-button-strong: var(--vb-palette-violet-filled-strong);
-  --vb-color-effect-ring-focus: rgba(var(--vb-palette-violet-400-rgb), 0.22);
+  /* Soft mint for chrome; deeper forest for filled buttons (less neon on dark). */
+  --vb-color-action-primary: #6bcf9f;
+  --vb-color-action-primary-strong: #4fba88;
+  --vb-color-action-button: #0c7a52;
+  --vb-color-action-button-strong: #096344;
+  --vb-color-effect-ring-focus: rgba(107, 207, 159, 0.26);
+  --vb-color-effect-blur: 22px;
+  --vb-color-effect-blur-strong: 30px;
+  --vb-color-effect-glass-inset: inset 0 1px 0 rgba(255, 255, 255, 0.11);
+  --vb-color-effect-edge-highlight: rgba(255, 255, 255, 0.11);
+  --vb-color-effect-edge-shade: rgba(0, 0, 0, 0.38);
 
+  --vb-color-effect-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.28);
   --vb-color-effect-shadow-card:
-    0 1px 3px rgba(0, 0, 0, 0.38),
-    0 0 0 1px color-mix(in srgb, var(--vb-palette-violet-500) 14%, transparent);
+    0 1px 2px rgba(0, 0, 0, 0.22),
+    0 14px 32px rgba(0, 0, 0, 0.32),
+    0 0 0 1px rgba(255, 255, 255, 0.08);
   --vb-color-effect-shadow-card-hover:
-    0 10px 28px rgba(0, 0, 0, 0.48),
-    0 0 0 1px color-mix(in srgb, var(--vb-palette-violet-400) 26%, transparent);
+    0 8px 24px rgba(0, 0, 0, 0.36),
+    0 16px 40px rgba(12, 122, 82, 0.16),
+    0 0 0 1px rgba(255, 255, 255, 0.12);
+
+  /* Shell: header mid frost, nav denser/darker, main open canvas. */
+  --vb-color-surface-shell-header: rgba(var(--vb-palette-night-700-rgb), 0.72);
+  --vb-color-surface-shell-header-glow: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    transparent 72%
+  );
+  --vb-color-surface-shell-nav: rgba(var(--vb-palette-night-900-rgb), 0.88);
+  --vb-color-surface-shell-nav-glow: none;
+  --vb-color-surface-shell-main: transparent;
+
+  --vb-radius-md: 14px;
+  --vb-radius-control: 12px;
+  --vb-radius-input: 10px;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  body.app-light-theme {
+    --vb-color-surface-default: var(--vb-palette-white);
+    --vb-color-surface-muted: var(--vb-palette-mist-50);
+    --vb-color-surface-elevated: var(--vb-palette-white);
+    --vb-color-surface-glass: var(--vb-palette-white);
+    --vb-color-surface-glass-strong: var(--vb-palette-white);
+    --vb-color-surface-input: var(--vb-palette-mist-50);
+    --vb-color-border-default: var(--vb-palette-neutral-300);
+    --vb-color-border-glass: var(--vb-palette-neutral-300);
+    --vb-color-effect-blur: 0px;
+    --vb-color-effect-blur-strong: 0px;
+    --vb-color-effect-glass-inset: none;
+    --vb-color-surface-canvas-glow: none;
+    --vb-color-surface-shell-header: var(--vb-palette-white);
+    --vb-color-surface-shell-header-glow: none;
+    --vb-color-surface-shell-nav: var(--vb-palette-mist-50);
+    --vb-color-surface-shell-nav-glow: none;
+  }
+
+  body.app-dark-theme {
+    --vb-color-surface-default: var(--vb-palette-night-800);
+    --vb-color-surface-muted: var(--vb-palette-night-700);
+    --vb-color-surface-elevated: color-mix(
+      in srgb,
+      var(--vb-palette-night-800) 55%,
+      var(--vb-palette-night-700) 45%
+    );
+    --vb-color-surface-glass: var(--vb-palette-night-800);
+    --vb-color-surface-glass-strong: var(--vb-palette-night-800);
+    --vb-color-surface-input: color-mix(in srgb, var(--vb-palette-night-700) 62%, var(--vb-palette-night-800) 38%);
+    --vb-color-border-default: var(--vb-palette-night-border);
+    --vb-color-border-glass: var(--vb-palette-night-border);
+    --vb-color-effect-blur: 0px;
+    --vb-color-effect-blur-strong: 0px;
+    --vb-color-effect-glass-inset: none;
+    --vb-color-surface-canvas-glow: none;
+    --vb-color-surface-shell-header: var(--vb-palette-night-700);
+    --vb-color-surface-shell-header-glow: none;
+    --vb-color-surface-shell-nav: var(--vb-palette-night-900);
+    --vb-color-surface-shell-nav-glow: none;
+  }
 }

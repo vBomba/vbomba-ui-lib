@@ -5,7 +5,8 @@ globs: projects/vbomba-ui/**/*.scss,projects/vbomba-ui/**/*.html,projects/demo/*
 
 Use only CSS custom properties from `vb-color-tokens.scss`:
 
-- **Primitives** (fixed): `--vb-palette-{family}-{step}` (e.g. `--vb-palette-green-600`, `--vb-palette-night-900`).
+- **Primitives** (fixed): `--vb-palette-{family}-{step}` (e.g. `--vb-palette-green-600`, `--vb-palette-night-900`, `--vb-palette-mist-100`).
 - **Semantic** (theme on `body.app-light-theme` / `body.app-dark-theme`): `--vb-color-{category}-{role}` — categories `surface`, `text`, `border`, `action`, `on-action`, `effect`.
+- **Glass / shell**: prefer `--vb-color-surface-glass` / `--vb-color-surface-glass-strong`, `--vb-color-border-glass`, `--vb-color-effect-blur`, `--vb-color-effect-glass-inset`, canvas atmosphere via `--vb-color-surface-canvas-glow`, and shell regions via `--vb-color-surface-shell-header` / `--vb-color-surface-shell-nav` / `--vb-color-surface-shell-main` (+ optional `*-glow`). Do not hardcode `backdrop-filter` blur radii or frosted rgba fills in components.
 
 Do not introduce ad-hoc `#rrggbb` in component styles; extend tokens in `vb-color-tokens.scss` if a new color is needed.

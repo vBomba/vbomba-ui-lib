@@ -25,11 +25,17 @@
   width: min(100%, 32rem);
   max-height: min(42rem, calc(100vh - 2rem));
   overflow: hidden;
-  border: 1px solid var(--vb-color-border-default);
+  border: 1px solid var(--vb-color-border-glass, var(--vb-color-border-default));
   border-radius: calc(var(--vb-radius-md) + 6px);
-  background: var(--vb-color-surface-default);
+  background: var(--vb-color-surface-glass-strong, var(--vb-color-surface-default));
   color: var(--vb-color-text-primary);
-  box-shadow: var(--vb-color-effect-shadow-card-hover);
+  box-shadow:
+    var(--vb-color-effect-shadow-card-hover),
+    var(--vb-color-effect-glass-inset, none);
+  backdrop-filter: blur(var(--vb-color-effect-blur-strong, var(--vb-color-effect-blur, 0px)));
+  -webkit-backdrop-filter: blur(
+    var(--vb-color-effect-blur-strong, var(--vb-color-effect-blur, 0px))
+  );
   animation: vb-popup-panel-in var(--vb-motion-normal, 220ms) var(--vb-ease-out, ease) both;
 }
 

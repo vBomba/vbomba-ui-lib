@@ -4,8 +4,12 @@
   padding: 1.25rem 1.25rem 1.5rem;
   border-radius: var(--vb-radius-md);
   background: var(--vb-color-surface-default);
-  border: 1px solid var(--vb-color-border-default);
-  box-shadow: var(--vb-color-effect-shadow-card);
+  border: 1px solid var(--vb-color-border-glass, var(--vb-color-border-default));
+  box-shadow:
+    var(--vb-color-effect-shadow-card),
+    var(--vb-color-effect-glass-inset, none);
+  backdrop-filter: blur(var(--vb-color-effect-blur, 0px));
+  -webkit-backdrop-filter: blur(var(--vb-color-effect-blur, 0px));
   min-width: 0;
 }
 
@@ -77,9 +81,13 @@
   margin-top: -1px;
   padding: 0.85rem 1.25rem 1.5rem;
   background: var(--vb-color-surface-default);
-  border: 1px solid var(--vb-color-border-default);
+  border: 1px solid var(--vb-color-border-glass, var(--vb-color-border-default));
   border-radius: 0 var(--vb-radius-md) var(--vb-radius-md) var(--vb-radius-md);
-  box-shadow: var(--vb-color-effect-shadow-card);
+  box-shadow:
+    var(--vb-color-effect-shadow-card),
+    var(--vb-color-effect-glass-inset, none);
+  backdrop-filter: blur(var(--vb-color-effect-blur, 0px));
+  -webkit-backdrop-filter: blur(var(--vb-color-effect-blur, 0px));
   color: var(--vb-color-text-primary);
 }
 
