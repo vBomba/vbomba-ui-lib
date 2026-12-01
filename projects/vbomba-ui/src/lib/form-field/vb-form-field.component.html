@@ -1,0 +1,20 @@
+<div class="vb-form-field" [class.vb-form-field--invalid]="!!error()">
+  @if (label()) {
+    <label class="vb-form-field__label" [attr.for]="forId() || null">
+      <span class="vb-form-field__label-text">{{ label() }}</span>
+      @if (required()) {
+        <span class="vb-form-field__required" aria-hidden="true">*</span>
+      }
+    </label>
+  }
+
+  <div class="vb-form-field__control">
+    <ng-content />
+  </div>
+
+  @if (error()) {
+    <p class="vb-form-field__error" [id]="supportId" role="alert">{{ error() }}</p>
+  } @else if (hint()) {
+    <p class="vb-form-field__hint" [id]="supportId">{{ hint() }}</p>
+  }
+</div>

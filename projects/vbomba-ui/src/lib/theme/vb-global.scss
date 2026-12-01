@@ -22,6 +22,7 @@ body {
   /* Overlay layers — keep dropdowns above shell chrome, below modal/toast. */
   --vb-z-dropdown: 900;
   --vb-z-popup: 1000;
+  --vb-z-drawer: 1000;
   --vb-z-toast: 1200;
 
   /* Motion — shared durations / easing across overlays and page chrome. */

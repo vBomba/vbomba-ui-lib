@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, booleanAttribute, input, output } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  booleanAttribute,
+  input,
+  output,
+  signal,
+} from '@angular/core';
 
 export type VbAlertTone = 'neutral' | 'info' | 'success' | 'warn' | 'error';
 
@@ -19,11 +26,44 @@ export class VbAlertComponent {
 
   readonly dismiss = output<void>();
 
+  protected readonly exiting = signal(false);
+  private exitFallbackTimer: number | null = null;
+
   protected alertRole(): 'alert' | 'status' {
     return this.tone() === 'error' ? 'alert' : 'status';
   }
 
   protected onDismissClick(): void {
+    if (this.exiting()) {
+      return;
+    }
+    this.exiting.set(true);
+    this.clearExitFallback();
+    this.exitFallbackTimer = window.setTimeout(() => this.finishDismiss(), 280);
+  }
+
+  protected onAnimationEnd(event: AnimationEvent): void {
+    if (!this.exiting()) {
+      return;
+    }
+    if (event.target !== event.currentTarget) {
+      return;
+    }
+    this.finishDismiss();
+  }
+
+  private finishDismiss(): void {
+    if (!this.exiting()) {
+      return;
+    }
+    this.clearExitFallback();
     this.dismiss.emit();
+  }
+
+  private clearExitFallback(): void {
+    if (this.exitFallbackTimer != null) {
+      window.clearTimeout(this.exitFallbackTimer);
+      this.exitFallbackTimer = null;
+    }
   }
 }

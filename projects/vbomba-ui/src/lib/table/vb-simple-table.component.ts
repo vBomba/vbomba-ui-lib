@@ -19,6 +19,8 @@ export interface VbSimpleTableColumn {
   sortable?: boolean;
 }
 
+export type VbSimpleTableDensity = 'comfortable' | 'compact';
+
 @Component({
   selector: 'vb-simple-table',
   standalone: true,
@@ -26,6 +28,9 @@ export interface VbSimpleTableColumn {
   templateUrl: './vb-simple-table.component.html',
   styleUrl: './vb-simple-table.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    '[class.vb-simple-table-host--compact]': 'density() === "compact"',
+  },
 })
 export class VbSimpleTableComponent {
   readonly columns = input.required<VbSimpleTableColumn[]>();
@@ -33,6 +38,8 @@ export class VbSimpleTableComponent {
   readonly pagination = input(false, { transform: booleanAttribute });
   readonly pageSize = input(5, { transform: numberAttribute });
   readonly page = model<number>(1);
+  /** Row padding density — pair with `vb-list-toolbar` density when needed. */
+  readonly density = input<VbSimpleTableDensity>('comfortable');
 
   private readonly sortState = signal<Sort>({ active: '', direction: '' });
 

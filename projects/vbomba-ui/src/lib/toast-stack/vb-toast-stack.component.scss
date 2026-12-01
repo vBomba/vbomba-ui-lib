@@ -64,6 +64,16 @@
   animation-name: vb-toast-in-bottom;
 }
 
+.vb-toast-stack__item--out {
+  animation: vb-toast-out-top var(--vb-motion-fast, 160ms) ease-in both;
+  pointer-events: none;
+}
+
+.vb-toast-stack--bottom-right .vb-toast-stack__item--out,
+.vb-toast-stack--bottom-left .vb-toast-stack__item--out {
+  animation-name: vb-toast-out-bottom;
+}
+
 .vb-toast-stack__item:hover {
   z-index: 10000 !important;
   margin-top: 0;
@@ -272,8 +282,33 @@
   }
 }
 
+@keyframes vb-toast-out-top {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-0.4rem);
+  }
+}
+
+@keyframes vb-toast-out-bottom {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(0.4rem);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .vb-toast-stack__item {
+  .vb-toast-stack__item,
+  .vb-toast-stack__item--out {
     animation-duration: 1ms;
     transition-duration: 1ms;
   }

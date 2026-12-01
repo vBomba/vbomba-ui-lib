@@ -40,12 +40,14 @@ npx ng build vbomba-ui
 
 Then publish from `dist/vbomba-ui` (or via your release pipeline).
 
-Recent release-ready additions in the library include:
+See `projects/vbomba-ui/README.md` for install, theme setup (SCSS + `VbThemeService.init()` + Boxicons), and component usage.
 
-- Chatbot streaming UX (`streaming`, header status pill, latency bar tiers/trend icons, compact source chips).
-- Sticky shell main-loader slot in `VbAppShellComponent`.
-- Horizontal loader top/bottom shading parity.
-- Optional button ripple control via `VbButtonComponent` (`disableRipple` input).
+Recent library surface highlights:
+
+- Layout chrome: page header, breadcrumb, list toolbar, skeleton / content-reveal.
+- Overlays: popup, drawer, confirm dialog, toast stack with enter/leave motion.
+- Forms: shared `vb-form-field` shell around inputs/select/textarea/search.
+- Chatbot streaming UX, shell main-loader, and Material-bridged theme tokens.
 
 ## Tests
 

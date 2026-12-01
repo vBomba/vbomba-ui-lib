@@ -119,6 +119,12 @@
   line-height: 1.5;
 }
 
+:host.vb-simple-table-host--compact ::ng-deep table.vb-simple-table.mat-mdc-table .mat-mdc-header-cell,
+:host.vb-simple-table-host--compact ::ng-deep table.vb-simple-table.mat-mdc-table .mat-mdc-cell {
+  padding: 0.4rem 0.55rem;
+  line-height: 1.35;
+}
+
 /* MatSortHeader: keep Material’s opacity / transform behaviour; only nudge layout like collections-list. */
 :host ::ng-deep table.vb-simple-table.mat-mdc-table .mat-sort-header-container {
   align-items: center;

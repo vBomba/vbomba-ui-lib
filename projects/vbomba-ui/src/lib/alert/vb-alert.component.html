@@ -5,7 +5,9 @@
   [class.vb-alert--success]="tone() === 'success'"
   [class.vb-alert--warn]="tone() === 'warn'"
   [class.vb-alert--error]="tone() === 'error'"
+  [class.vb-alert--out]="exiting()"
   [attr.role]="alertRole()"
+  (animationend)="onAnimationEnd($event)"
 >
   <div class="vb-alert__main">
     @if (title()) {

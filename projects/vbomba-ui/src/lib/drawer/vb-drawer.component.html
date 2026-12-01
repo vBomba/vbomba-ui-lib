@@ -1,0 +1,50 @@
+@if (shown()) {
+  <div
+    class="vb-drawer__backdrop"
+    [class.vb-drawer__backdrop--out]="exiting()"
+    (click)="onBackdropClick()"
+  >
+    <aside
+      #panel
+      class="vb-drawer__panel"
+      [class.vb-drawer__panel--start]="side() === 'start'"
+      [class.vb-drawer__panel--end]="side() === 'end'"
+      [class.vb-drawer__panel--sm]="size() === 'sm'"
+      [class.vb-drawer__panel--md]="size() === 'md'"
+      [class.vb-drawer__panel--lg]="size() === 'lg'"
+      [class.vb-drawer__panel--out]="exiting()"
+      role="dialog"
+      aria-modal="true"
+      [attr.aria-labelledby]="title() ? titleId : null"
+      (click)="$event.stopPropagation()"
+      (animationend)="onPanelAnimationEnd($event)"
+    >
+      <header class="vb-drawer__header">
+        <div class="vb-drawer__heading">
+          @if (title()) {
+            <h2 class="vb-drawer__title" [id]="titleId">{{ title() }}</h2>
+          }
+          @if (subtitle()) {
+            <p class="vb-drawer__subtitle">{{ subtitle() }}</p>
+          }
+        </div>
+        <button
+          class="vb-drawer__close"
+          type="button"
+          [attr.aria-label]="closeAriaLabel()"
+          (click)="close()"
+        >
+          <span class="bx bx-x" aria-hidden="true"></span>
+        </button>
+      </header>
+
+      <div class="vb-drawer__body">
+        <ng-content />
+      </div>
+
+      <footer class="vb-drawer__footer">
+        <ng-content select="[vbDrawerActions]" />
+      </footer>
+    </aside>
+  </div>
+}

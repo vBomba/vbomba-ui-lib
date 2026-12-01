@@ -10,9 +10,12 @@ import {
   VbConfirmDialogComponent,
   VbConnectionIndicatorComponent,
   VbContentRevealComponent,
+  VbDrawerComponent,
   VbEmptyStateComponent,
+  VbFormFieldComponent,
   VbHintComponent,
   VbInputComponent,
+  VbListToolbarComponent,
   VbLoaderComponent,
   VbMenuComponent,
   VbPageHeaderComponent,
@@ -32,6 +35,7 @@ import {
   VbToggleComponent,
   VbTreePagePickerComponent,
   type VbBreadcrumbItem,
+  type VbListToolbarDensity,
   type VbMenuItem,
   type VbTabItem,
   type VbChatbotComposerAttachment,
@@ -87,9 +91,12 @@ interface ShowcaseChatConversation {
     VbConfirmDialogComponent,
     VbConnectionIndicatorComponent,
     VbContentRevealComponent,
+    VbDrawerComponent,
     VbEmptyStateComponent,
+    VbFormFieldComponent,
     VbHintComponent,
     VbInputComponent,
+    VbListToolbarComponent,
     VbLoaderComponent,
     VbMenuComponent,
     VbPageHeaderComponent,
@@ -117,12 +124,16 @@ export class ShowcaseComponent {
 
   protected readonly popupOpen = model(false);
   protected readonly confirmOpen = model(false);
+  protected readonly drawerOpen = model(false);
   protected readonly skeletonRevealLoading = signal(true);
   protected readonly searchQuery = model('');
+  protected readonly tableFilterQuery = model('');
   protected readonly lastMenuAction = signal<string>('none');
   protected readonly lastSearchSubmit = signal<string>('—');
   protected readonly paginatorPage = model(2);
   protected readonly tablePage = model(1);
+  protected readonly tableDensity = model<VbListToolbarDensity>('comfortable');
+  protected readonly nameFieldError = signal('');
   protected readonly notificationsEnabled = model(true);
   protected readonly betaEnabled = model(false);
   protected readonly wifiEnabled = model(true);
@@ -369,6 +380,21 @@ export class ShowcaseComponent {
     { name: 'Hedy Lamarr', role: 'Inventor', status: 'Away' },
     { name: 'Annie Easley', role: 'Engineer', status: 'Active' },
   ]);
+
+  protected readonly filteredTableRows = computed(() => {
+    const query = this.tableFilterQuery().trim().toLowerCase();
+    if (!query) {
+      return this.tableRows();
+    }
+    return this.tableRows().filter((row) =>
+      Object.values(row).some((value) => String(value).toLowerCase().includes(query)),
+    );
+  });
+
+  protected validateDisplayName(): void {
+    const value = this.displayName().trim();
+    this.nameFieldError.set(value ? '' : 'Display name is required.');
+  }
 
   protected removeDemoTag(tag: string): void {
     this.demoTags.update((tags) => tags.filter((t) => t !== tag));

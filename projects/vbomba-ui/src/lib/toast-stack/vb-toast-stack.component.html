@@ -17,6 +17,7 @@
       [class.vb-toast-stack__item--warn]="toast.tone === 'warn'"
       [class.vb-toast-stack__item--error]="toast.tone === 'error'"
       [class.vb-toast-stack__item--paused]="stack.isPaused(toast.id)"
+      [class.vb-toast-stack__item--out]="!!toast.leaving"
       [style.z-index]="zBase(idx, stack.items().length)"
       (pointerenter)="stack.pause(toast.id)"
       (pointerleave)="stack.resume(toast.id)"

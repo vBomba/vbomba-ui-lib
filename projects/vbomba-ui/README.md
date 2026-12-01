@@ -67,12 +67,16 @@ If you use `VbAppShellComponent` icons, `VbThemeToggleComponent`, `VbButtonCompo
 | Area | Symbols |
 | ---- | ------- |
 | Shell & theme | `VbAppShellComponent`, `VbShellNavLink`, `VbThemeToggleComponent`, `VbThemeService` |
-| Actions | `VbButtonComponent` (`VbButtonVariant`) |
-| Forms | `VbInputComponent`, `VbTextareaComponent`, `VbSelectComponent`, `VbCheckboxComponent`, `VbToggleComponent` |
-| Display & feedback | `VbAlertComponent`, `VbChipComponent`, `VbConnectionIndicatorComponent` (`VbConnectionStatus`), `VbEmptyStateComponent`, `VbHintComponent` (`VbHintIconTone`), `VbLoaderComponent`, `VbPopupComponent`, `VbToastStackComponent` |
+| Actions | `VbButtonComponent` (`VbButtonVariant`), `VbMenuComponent` |
+| Forms | `VbFormFieldComponent`, `VbInputComponent`, `VbSearchFieldComponent`, `VbTextareaComponent`, `VbSelectComponent`, `VbCheckboxComponent`, `VbToggleComponent`, `VbRadioGroupComponent`, `VbSliderComponent` |
+| Layout chrome | `VbPageHeaderComponent`, `VbBreadcrumbComponent`, `VbListToolbarComponent`, `VbContentRevealComponent`, `VbSkeletonComponent` |
+| Overlays | `VbPopupComponent`, `VbDrawerComponent`, `VbConfirmDialogComponent`, `VbToastStackComponent` / `VbToastStackService` |
+| Display & feedback | `VbAlertComponent`, `VbChipComponent`, `VbConnectionIndicatorComponent` (`VbConnectionStatus`), `VbEmptyStateComponent`, `VbHintComponent` (`VbHintIconTone`), `VbLoaderComponent` |
 | Data | `VbSimpleTableComponent`, `VbPaginatorComponent`, `VbTreePagePickerComponent` (`VbTreePageNode`) |
 | Navigation | `VbTabComponent`, `VbTabsComponent`, `VbStickyTabsSectionComponent` (`VbTabItem`) |
 | Conversational UI | `VbChatbotComponent`, `VbChatbotMessage`, `VbChatbotHeaderStatus`, `VbChatbotConversationOption`, `VbChatbotComposerAttachment`, `VbChatbotSourceOption`, `VbChatbotSendEvent`, citation helpers (`vbChatbotWrapCitationMarkers`, …) |
+
+Host apps need **Boxicons** CSS for shell icons, icon buttons, chips, hints, and similar. Call `VbThemeService.init()` once at the app root and load theme SCSS via `@use 'vbomba-ui/theme/vb-global';` (see Theme Setup). Motion tokens (`--vb-motion-*`, `--vb-ease-*`) live on `:root` in that pack.
 
 All public exports live in `public-api.ts`.
 
@@ -93,10 +97,13 @@ Variants: `filled`, `outlined`, `text`, `elevated`, `icon`. Optional Boxicons on
 
 ### Form controls
 
+Prefer `vb-form-field` for label / hint / error around text controls. Pass `forId` matching the control `id`.
+
 ```ts
 import { Component, model, signal } from '@angular/core';
 import {
   VbCheckboxComponent,
+  VbFormFieldComponent,
   VbInputComponent,
   VbSelectComponent,
   VbTextareaComponent,
@@ -108,6 +115,7 @@ import {
   standalone: true,
   imports: [
     VbCheckboxComponent,
+    VbFormFieldComponent,
     VbInputComponent,
     VbSelectComponent,
     VbTextareaComponent,
@@ -121,6 +129,7 @@ export class ProfileFormComponent {
   readonly role = model('eng');
   readonly notifications = model(true);
   readonly wifi = model(true);
+  readonly nameError = signal('');
 
   readonly roleOptions = signal<VbSelectOption[]>([
     { value: 'eng', label: 'Engineer' },
@@ -130,11 +139,23 @@ export class ProfileFormComponent {
 ```
 
 ```html
-<vb-input [(value)]="name" [maxLength]="32" counter placeholder="Display name" />
-<vb-select [(value)]="role" [options]="roleOptions()" placeholder="Choose a role" />
+<vb-form-field
+  label="Display name"
+  forId="profile-name"
+  [required]="true"
+  [error]="nameError()"
+  hint="Shown on your profile card."
+>
+  <vb-input id="profile-name" [(value)]="name" [maxLength]="32" counter placeholder="Display name" />
+</vb-form-field>
+<vb-form-field label="Role" forId="profile-role">
+  <vb-select id="profile-role" [(value)]="role" [options]="roleOptions()" placeholder="Choose a role" />
+</vb-form-field>
 <vb-checkbox [(checked)]="notifications" label="Enable notifications" />
 <vb-toggle [(checked)]="wifi" label="Wi‑Fi" />
-<vb-textarea [(value)]="notes" [maxLength]="160" counter placeholder="Notes" />
+<vb-form-field label="Notes" forId="profile-notes">
+  <vb-textarea id="profile-notes" [(value)]="notes" [maxLength]="160" counter placeholder="Notes" />
+</vb-form-field>
 ```
 
 ### Chips
@@ -233,13 +254,27 @@ export class HttpLoaderBridge {
 }
 ```
 
-### Table with pagination
+### Table with list toolbar
 
 ```html
-<vb-simple-table [columns]="columns()" [rows]="rows()" [pageSize]="10" [(page)]="page" pagination />
+<vb-list-toolbar [(density)]="density" showDensityToggle>
+  <vb-search-field vbListToolbarSearch [(value)]="query" placeholder="Filter rows…" />
+  <div vbListToolbarActions>
+    <vb-button variant="filled" label="Add" iconClass="bx bx-plus" />
+  </div>
+</vb-list-toolbar>
+
+<vb-simple-table
+  [columns]="columns()"
+  [rows]="rows()"
+  [density]="density()"
+  [pageSize]="10"
+  [(page)]="page"
+  pagination
+/>
 ```
 
-### Popup
+### Popup & drawer
 
 ```html
 <vb-popup [(open)]="open" title="Confirm action" subtitle="Review before continuing.">
@@ -250,6 +285,13 @@ export class HttpLoaderBridge {
     <vb-button variant="filled" label="Apply" (click)="open.set(false)" />
   </div>
 </vb-popup>
+
+<vb-drawer [(open)]="drawerOpen" title="Filters" side="end" size="md">
+  <p>Side panel body.</p>
+  <div vbDrawerActions>
+    <vb-button variant="filled" label="Apply" (click)="drawerOpen.set(false)" />
+  </div>
+</vb-drawer>
 ```
 
 ### Chatbot (streaming + latency + sources)

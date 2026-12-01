@@ -1,0 +1,26 @@
+<div
+  class="vb-list-toolbar"
+  [class.vb-list-toolbar--compact]="density() === 'compact'"
+>
+  <div class="vb-list-toolbar__search">
+    <ng-content select="[vbListToolbarSearch]" />
+  </div>
+
+  <div class="vb-list-toolbar__filters">
+    <ng-content select="[vbListToolbarFilters]" />
+  </div>
+
+  <div class="vb-list-toolbar__spacer" aria-hidden="true"></div>
+
+  <div class="vb-list-toolbar__actions">
+    <ng-content select="[vbListToolbarActions]" />
+    @if (showDensityToggle()) {
+      <vb-button
+        variant="icon"
+        [iconClass]="density() === 'compact' ? 'bx bx-expand-alt' : 'bx bx-collapse-alt'"
+        [ariaLabel]="densityAriaLabel()"
+        (click)="toggleDensity()"
+      />
+    }
+  </div>
+</div>

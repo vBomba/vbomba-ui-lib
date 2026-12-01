@@ -1,0 +1,50 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.vb-list-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 0.85rem;
+  width: 100%;
+  min-width: 0;
+  padding: 0.15rem 0 0.85rem;
+}
+
+.vb-list-toolbar--compact {
+  gap: 0.45rem 0.65rem;
+  padding-bottom: 0.55rem;
+}
+
+.vb-list-toolbar__search {
+  flex: 1 1 14rem;
+  min-width: min(100%, 12rem);
+  max-width: 22rem;
+}
+
+.vb-list-toolbar__filters,
+.vb-list-toolbar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.vb-list-toolbar__filters:empty,
+.vb-list-toolbar__actions:empty {
+  display: none;
+}
+
+.vb-list-toolbar__spacer {
+  flex: 1 1 0.5rem;
+  min-width: 0.25rem;
+}
+
+:host ::ng-deep .vb-list-toolbar__search [vbListToolbarSearch],
+:host ::ng-deep .vb-list-toolbar__filters [vbListToolbarFilters],
+:host ::ng-deep .vb-list-toolbar__actions [vbListToolbarActions] {
+  display: contents;
+}
