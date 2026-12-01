@@ -2,7 +2,7 @@
 
 ## Purpose
 
-**Angular 21** monorepo: publishable library **`vbomba-ui`** (`projects/vbomba-ui`) and demo app **`demo`** (`projects/demo`). The demo showcases components, theme, and app shell; the library is what consumers would publish to npm.
+**Angular 22** monorepo: publishable library **`vbomba-ui`** (`projects/vbomba-ui`) and demo app **`demo`** (`projects/demo`). The demo showcases components, theme, and app shell; the library is what consumers would publish to npm.
 
 ## Layout
 
@@ -14,7 +14,7 @@
 | `projects/vbomba-ui/src/lib/textarea/`, `.../select/` | `VbTextareaComponent`, `VbSelectComponent` — themed form controls.                             |
 | `projects/demo/`                                      | Demo: routes, showcase, global styles `src/styles.scss`.                                       |
 | `design/`                                             | Paper layouts / exports, reference HTML.                                                       |
-| `dist/vbomba-ui/theme/`                               | Theme SCSS copied from the library on `ng build vbomba-ui` (`ng-package.json` → `assets`).     |
+| `dist/vbomba-ui/theme/`                               | Theme SCSS copied from the library on `ng build vbomba-ui` (`angular.json` library `assets`).  |
 
 ## Commands
 

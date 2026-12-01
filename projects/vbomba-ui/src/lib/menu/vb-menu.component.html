@@ -1,0 +1,43 @@
+<div class="vb-menu" [class.vb-menu--disabled]="disabled()">
+  <div
+    class="vb-menu__trigger"
+    [attr.aria-haspopup]="'menu'"
+    [attr.aria-expanded]="open()"
+    [attr.aria-controls]="open() ? menuId : null"
+  >
+    <ng-content />
+  </div>
+
+  @if (open()) {
+    <div
+      class="vb-menu__panel"
+      [class.vb-menu__panel--end]="align() === 'end'"
+      role="menu"
+      [id]="menuId"
+      [attr.aria-label]="ariaLabel()"
+    >
+      @for (item of items(); track item.id) {
+        @if (item.dividerBefore) {
+          <div class="vb-menu__divider" role="separator"></div>
+        }
+        <button
+          type="button"
+          class="vb-menu__item"
+          role="menuitem"
+          [class.vb-menu__item--danger]="item.danger"
+          [class.vb-menu__item--active]="isActive(item)"
+          [disabled]="item.disabled"
+          (click)="selectItem(item); $event.stopPropagation()"
+          (mouseenter)="onItemHover(item)"
+        >
+          @if (item.iconClass) {
+            <i [class]="'vb-menu__icon ' + item.iconClass" aria-hidden="true"></i>
+          } @else {
+            <span class="vb-menu__icon-spacer" aria-hidden="true"></span>
+          }
+          <span class="vb-menu__label">{{ item.label }}</span>
+        </button>
+      }
+    </div>
+  }
+</div>

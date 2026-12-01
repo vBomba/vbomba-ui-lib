@@ -1,0 +1,22 @@
+<vb-popup
+  [(open)]="open"
+  [title]="title()"
+  [closeOnBackdrop]="closeOnBackdrop()"
+  [close-aria-label]="closeAriaLabel()"
+  (closed)="onClosed()"
+>
+  @if (message()) {
+    <p class="vb-confirm-dialog__message">{{ message() }}</p>
+  }
+  <ng-content />
+
+  <div vbPopupActions class="vb-confirm-dialog__actions">
+    <vb-button variant="text" [label]="cancelLabel()" (click)="onCancel()" />
+    <vb-button
+      variant="filled"
+      [color]="confirmTone() === 'danger' ? 'warn' : 'primary'"
+      [label]="confirmLabel()"
+      (click)="onConfirm()"
+    />
+  </div>
+</vb-popup>

@@ -44,6 +44,31 @@
     </div>
   </vb-card>
 
+  <vb-card class="showcase__section" aria-labelledby="sec-menu">
+    <h2 id="sec-menu">Menu</h2>
+    <p class="showcase__hint">
+      <code>vb-menu</code> — project any trigger, pass <code>items</code>
+      (<code>id</code>, <code>label</code>, optional Boxicons <code>iconClass</code>,
+      <code>danger</code>, <code>dividerBefore</code>, <code>disabled</code>). Emits
+      <code>itemSelect</code>. Keyboard: arrows, Enter/Space, Escape; click outside closes.
+    </p>
+    <div class="showcase__row">
+      <vb-menu [items]="demoMenuItems()" (itemSelect)="onMenuSelect($event)">
+        <vb-button
+          variant="outlined"
+          color="primary"
+          label="Actions"
+          iconClass="bx bx-dots-vertical-rounded"
+          iconPosition="end"
+        />
+      </vb-menu>
+      <vb-menu [items]="demoMenuItems()" align="end" (itemSelect)="onMenuSelect($event)">
+        <vb-button variant="icon" color="primary" iconClass="bx bx-menu" ariaLabel="Open menu" />
+      </vb-menu>
+    </div>
+    <p class="showcase__hint">Last action: <code>{{ lastMenuAction() }}</code></p>
+  </vb-card>
+
   <vb-card class="showcase__section" aria-labelledby="sec-chips">
     <h2 id="sec-chips">Chips</h2>
     <p class="showcase__hint">
@@ -424,12 +449,22 @@
   </vb-card>
 
   <vb-card class="showcase__section" aria-labelledby="sec-popup">
-    <h2 id="sec-popup">Popup</h2>
+    <h2 id="sec-popup">Popup &amp; confirm</h2>
     <p class="showcase__hint">
-      <code>vb-popup</code> renders an animated dialog with highlighted header, close icon, and
-      projected footer actions.
+      <code>vb-popup</code> — animated dialog with header, Escape/backdrop close, and projected
+      footer actions. <code>vb-confirm-dialog</code> composes it with cancel/confirm buttons
+      (<code>confirmTone</code>: <code>primary</code> | <code>danger</code>) and
+      <code>confirmed</code> / <code>cancelled</code> outputs.
     </p>
-    <vb-button variant="filled" label="Open popup" (click)="popupOpen.set(true)" />
+    <div class="showcase__row">
+      <vb-button variant="filled" label="Open popup" (click)="popupOpen.set(true)" />
+      <vb-button
+        variant="outlined"
+        color="warn"
+        label="Confirm delete"
+        (click)="confirmOpen.set(true)"
+      />
+    </div>
 
     <vb-popup
       [(open)]="popupOpen"
@@ -447,6 +482,16 @@
         <vb-button variant="filled" label="Apply" (click)="popupOpen.set(false)" />
       </div>
     </vb-popup>
+
+    <vb-confirm-dialog
+      [(open)]="confirmOpen"
+      title="Delete this item?"
+      message="This demo action cannot be undone. Choose Delete to accept, or Cancel to dismiss."
+      confirmLabel="Delete"
+      cancelLabel="Cancel"
+      confirmTone="danger"
+      (confirmed)="onConfirmDelete()"
+    />
   </vb-card>
 
   <vb-card class="showcase__section" aria-labelledby="sec-paginator">
@@ -465,10 +510,24 @@
   <vb-card class="showcase__section" aria-labelledby="sec-fields">
     <h2 id="sec-fields">Form controls</h2>
     <p class="showcase__hint">
-      <code>vb-input</code>, <code>vb-textarea</code>, <code>vb-select</code>,
-      <code>vb-checkbox</code>, <code>vb-toggle</code>, <code>vb-radio-group</code>, and
-      <code>vb-slider</code> use project tokens for control surfaces, focus rings, and selected states.
+      <code>vb-input</code>, <code>vb-search-field</code>, <code>vb-textarea</code>,
+      <code>vb-select</code>, <code>vb-checkbox</code>, <code>vb-toggle</code>,
+      <code>vb-radio-group</code>, and <code>vb-slider</code> use project tokens for control
+      surfaces, focus rings, and selected states.
     </p>
+    <div class="showcase__controls showcase__controls--stack">
+      <label class="showcase__label" for="showcase-search">Search field</label>
+      <vb-search-field
+        id="showcase-search"
+        [(value)]="searchQuery"
+        placeholder="Search components…"
+        (search)="onSearchSubmit($event)"
+      />
+      <p class="showcase__hint">
+        Query: <code>{{ searchQuery() || '(empty)' }}</code> · last Enter:
+        <code>{{ lastSearchSubmit() }}</code>
+      </p>
+    </div>
     <div class="showcase__checks">
       <vb-checkbox [(checked)]="notificationsEnabled" label="Enable notifications" />
       <vb-checkbox [(checked)]="betaEnabled">Join beta features</vb-checkbox>

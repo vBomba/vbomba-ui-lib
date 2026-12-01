@@ -9,6 +9,7 @@ import {
   signal,
   untracked,
   ViewChild,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import {
@@ -81,6 +82,7 @@ const IS_ACTIVE_OPTS = {
   ],
   templateUrl: './vb-app-shell.component.html',
   styleUrl: './vb-app-shell.component.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   animations: [
     trigger('vbMainRoute', [
       transition('* => *', [

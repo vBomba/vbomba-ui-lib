@@ -1,10 +1,10 @@
 # vbomba-ui-lib
 
-Angular 21 monorepo: **`vbomba-ui`** (publishable UI library) and **`demo`** (showcase app).
+Angular 22 monorepo: **`vbomba-ui`** (publishable UI library) and **`demo`** (showcase app).
 
 ## Prerequisites
 
-- Node.js and npm (versions aligned with Angular 21).
+- Node.js and npm (versions aligned with Angular 22; Node ≥22.22.3 or ≥24.15.0).
 - For local path mapping, use the root `tsconfig.json` (the demo imports `vbomba-ui` from `projects/vbomba-ui/src/public-api.ts`).
 
 ## Development server

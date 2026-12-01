@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  HostListener,
   booleanAttribute,
   input,
   model,
@@ -26,6 +27,13 @@ export class VbPopupComponent {
   readonly closed = output<void>();
 
   protected readonly titleId = `vb-popup-title-${nextPopupId++}`;
+
+  @HostListener('document:keydown.escape')
+  protected onEscape(): void {
+    if (this.open()) {
+      this.close();
+    }
+  }
 
   protected close(): void {
     this.open.set(false);

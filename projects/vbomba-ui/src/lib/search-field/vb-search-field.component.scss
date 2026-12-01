@@ -1,0 +1,142 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.vb-search-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: var(--vb-input-min-height);
+  box-sizing: border-box;
+  border-radius: var(--vb-radius-input);
+  background-color: var(--vb-color-surface-input);
+  box-shadow: 0 0 0 1px var(--vb-color-border-default);
+  transition:
+    box-shadow 200ms ease,
+    background-color 200ms ease;
+}
+
+.vb-search-field:hover:not(.vb-search-field--disabled) {
+  background-color: color-mix(
+    in srgb,
+    var(--vb-color-surface-input) 88%,
+    var(--vb-color-text-primary) 6%
+  );
+  box-shadow: 0 0 0 1px
+    color-mix(in srgb, var(--vb-color-action-primary) 62%, var(--vb-color-border-default));
+}
+
+:host-context(body.app-dark-theme) .vb-search-field:hover:not(.vb-search-field--disabled) {
+  background-color: color-mix(
+    in srgb,
+    var(--vb-color-surface-input) 88%,
+    var(--vb-color-text-primary) 9%
+  );
+  box-shadow: 0 0 0 1px
+    color-mix(in srgb, var(--vb-color-action-primary) 55%, var(--vb-color-border-default));
+}
+
+.vb-search-field:focus-within {
+  box-shadow:
+    0 0 0 1px var(--vb-color-action-primary),
+    0 0 0 4px var(--vb-color-effect-ring-focus);
+}
+
+.vb-search-field--disabled {
+  opacity: 0.55;
+}
+
+.vb-search-field__icon {
+  flex: 0 0 auto;
+  margin-inline-start: 0.75rem;
+  font-size: 1.15rem;
+  line-height: 1;
+  color: var(--vb-color-text-muted);
+  pointer-events: none;
+}
+
+.vb-search-field__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: var(--vb-input-padding-y) 0.65rem;
+  border: 0;
+  background: transparent;
+  color: var(--vb-color-text-primary);
+  font: inherit;
+  appearance: none;
+}
+
+.vb-search-field__input:focus {
+  outline: none;
+}
+
+.vb-search-field__input::placeholder {
+  color: var(--vb-color-text-muted);
+}
+
+.vb-search-field__input::-webkit-search-decoration,
+.vb-search-field__input::-webkit-search-cancel-button,
+.vb-search-field__input::-webkit-search-results-button,
+.vb-search-field__input::-webkit-search-results-decoration {
+  display: none;
+}
+
+.vb-search-field__input:disabled {
+  cursor: not-allowed;
+}
+
+.vb-search-field__clear {
+  position: relative;
+  flex: 0 0 auto;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-inline-end: 0.4rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--vb-color-text-muted);
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.vb-search-field__clear:hover {
+  background: color-mix(in srgb, var(--vb-color-text-primary) 8%, transparent);
+  color: var(--vb-color-text-primary);
+}
+
+.vb-search-field__clear:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 1px var(--vb-color-action-primary),
+    0 0 0 3px var(--vb-color-effect-ring-focus);
+}
+
+.vb-search-field__clear:disabled {
+  cursor: not-allowed;
+}
+
+.vb-search-field__clear span,
+.vb-search-field__clear span::after {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0.7rem;
+  height: 2px;
+  border-radius: 999px;
+  background: currentColor;
+  content: '';
+}
+
+.vb-search-field__clear span {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.vb-search-field__clear span::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}

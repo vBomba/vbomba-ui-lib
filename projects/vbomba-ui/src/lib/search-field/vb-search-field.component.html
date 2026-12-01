@@ -1,0 +1,29 @@
+<div class="vb-search-field" [class.vb-search-field--disabled]="disabled()">
+  <i [class]="'vb-search-field__icon ' + iconClass()" aria-hidden="true"></i>
+
+  <input
+    class="vb-search-field__input"
+    type="search"
+    [id]="id()"
+    [name]="name()"
+    [disabled]="disabled()"
+    [placeholder]="placeholder()"
+    [attr.aria-label]="ariaLabel()"
+    [value]="value()"
+    autocomplete="off"
+    (input)="onInput($event)"
+    (keydown)="onKeydown($event)"
+  />
+
+  @if (clearable() && value()) {
+    <button
+      type="button"
+      class="vb-search-field__clear"
+      [attr.aria-label]="clearAriaLabel()"
+      [disabled]="disabled()"
+      (click)="clear()"
+    >
+      <span aria-hidden="true"></span>
+    </button>
+  }
+</div>

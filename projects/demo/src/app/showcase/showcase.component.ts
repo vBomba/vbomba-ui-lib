@@ -6,14 +6,17 @@ import {
   VbChatbotComponent,
   VbCheckboxComponent,
   VbChipComponent,
+  VbConfirmDialogComponent,
   VbConnectionIndicatorComponent,
   VbEmptyStateComponent,
   VbHintComponent,
   VbInputComponent,
   VbLoaderComponent,
+  VbMenuComponent,
   VbPaginatorComponent,
   VbPopupComponent,
   VbRadioGroupComponent,
+  VbSearchFieldComponent,
   VbSelectComponent,
   VbSliderComponent,
   VbSimpleTableComponent,
@@ -24,6 +27,7 @@ import {
   VbToastStackService,
   VbToggleComponent,
   VbTreePagePickerComponent,
+  type VbMenuItem,
   type VbTabItem,
   type VbChatbotComposerAttachment,
   type VbChatbotHeaderStatus,
@@ -74,14 +78,17 @@ interface ShowcaseChatConversation {
     VbChatbotComponent,
     VbCheckboxComponent,
     VbChipComponent,
+    VbConfirmDialogComponent,
     VbConnectionIndicatorComponent,
     VbEmptyStateComponent,
     VbHintComponent,
     VbInputComponent,
     VbLoaderComponent,
+    VbMenuComponent,
     VbPaginatorComponent,
     VbPopupComponent,
     VbRadioGroupComponent,
+    VbSearchFieldComponent,
     VbSelectComponent,
     VbSliderComponent,
     VbSimpleTableComponent,
@@ -100,6 +107,10 @@ export class ShowcaseComponent {
   private readonly toastStack = inject(VbToastStackService);
 
   protected readonly popupOpen = model(false);
+  protected readonly confirmOpen = model(false);
+  protected readonly searchQuery = model('');
+  protected readonly lastMenuAction = signal<string>('none');
+  protected readonly lastSearchSubmit = signal<string>('—');
   protected readonly paginatorPage = model(2);
   protected readonly tablePage = model(1);
   protected readonly notificationsEnabled = model(true);
@@ -115,6 +126,13 @@ export class ShowcaseComponent {
   protected readonly sliderExponential = model(120);
 
   protected readonly demoTags = signal<string[]>(['Angular', 'Material', 'Standalone']);
+  protected readonly demoMenuItems = signal<VbMenuItem[]>([
+    { id: 'edit', label: 'Edit', iconClass: 'bx bx-edit' },
+    { id: 'duplicate', label: 'Duplicate', iconClass: 'bx bx-copy' },
+    { id: 'share', label: 'Share', iconClass: 'bx bx-share-alt' },
+    { id: 'archive', label: 'Archive', iconClass: 'bx bx-archive', disabled: true },
+    { id: 'delete', label: 'Delete', iconClass: 'bx bx-trash', danger: true, dividerBefore: true },
+  ]);
   protected readonly demoTabItems = signal<VbTabItem[]>([
     { value: 'overview', label: 'Overview', iconClass: 'bx bx-grid-alt' },
     { value: 'metrics', label: 'Metrics', iconClass: 'bx bx-line-chart' },
@@ -339,6 +357,33 @@ export class ShowcaseComponent {
 
   protected removeDemoTag(tag: string): void {
     this.demoTags.update((tags) => tags.filter((t) => t !== tag));
+  }
+
+  protected onMenuSelect(item: VbMenuItem): void {
+    this.lastMenuAction.set(item.id);
+    if (item.id === 'delete') {
+      this.confirmOpen.set(true);
+      return;
+    }
+    this.toastStack.show({
+      tone: 'info',
+      title: item.label,
+      message: `Menu action “${item.id}” selected.`,
+      durationMs: 3500,
+    });
+  }
+
+  protected onConfirmDelete(): void {
+    this.toastStack.show({
+      tone: 'warn',
+      title: 'Deleted',
+      message: 'Demo confirm dialog accepted the destructive action.',
+      durationMs: 4500,
+    });
+  }
+
+  protected onSearchSubmit(query: string): void {
+    this.lastSearchSubmit.set(query.trim() || '(empty)');
   }
 
   protected toastDemoInfo(): void {

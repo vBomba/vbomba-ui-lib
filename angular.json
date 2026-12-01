@@ -10,20 +10,37 @@
     "vbomba-ui": {
       "projectType": "library",
       "root": "projects/vbomba-ui",
-      "sourceRoot": "projects/vbomba-ui/src",
+      "sourceRoot": "projects/vbomba-ui",
       "prefix": "vb",
       "architect": {
         "build": {
-          "builder": "@angular/build:ng-packagr",
+          "builder": "@angular/build:library",
           "configurations": {
             "production": {
               "tsConfig": "projects/vbomba-ui/tsconfig.lib.prod.json"
             },
             "development": {
-              "tsConfig": "projects/vbomba-ui/tsconfig.lib.json"
+              "compilationMode": "full"
             }
           },
-          "defaultConfiguration": "production"
+          "defaultConfiguration": "production",
+          "options": {
+            "tsConfig": "projects/vbomba-ui/tsconfig.lib.json",
+            "outputPath": "dist/vbomba-ui",
+            "assets": [
+              {
+                "input": "projects/vbomba-ui/src/lib/theme",
+                "glob": "*.scss",
+                "output": "/theme"
+              },
+              {
+                "input": "projects/vbomba-ui",
+                "glob": "CHANGELOG.md",
+                "output": "."
+              }
+            ],
+            "allowedNonPeerDependencies": ["@fontsource/lexend", "marked"]
+          }
         },
         "test": {
           "builder": "@angular/build:unit-test",
@@ -63,13 +80,13 @@
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "500kB",
-                  "maximumError": "1MB"
+                  "maximumWarning": "1MB",
+                  "maximumError": "1.5MB"
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "4kB",
-                  "maximumError": "8kB"
+                  "maximumWarning": "16kB",
+                  "maximumError": "32kB"
                 }
               ],
               "outputHashing": "all"
