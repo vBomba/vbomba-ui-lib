@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.5.0
+
+### Added
+
+- `vb-form-field` — shared label / hint / error shell for form controls.
+- `vb-drawer` — side panel overlay with enter/exit motion and focus trap.
+- `vb-list-toolbar` — search / filters / actions row for data lists.
+- `vb-page-header`, `vb-breadcrumb`, `vb-skeleton`, `vb-content-reveal` — layout chrome and loading placeholders.
+- `vb-menu`, `vb-confirm-dialog`, `vb-search-field` — actions menu, confirm popup, and search control.
+- Motion tokens (`--vb-motion-*`, `--vb-ease-*`) and toast/alert dismiss leave animations.
+- Frosted glass theme tokens: canvas glow, shell header/nav/main surfaces, blur/rim helpers, `prefers-reduced-transparency` fallbacks.
+
+### Changed
+
+- Peer dependencies target Angular / Material / CDK `^22.3.0`.
+- Light and dark themes share a green brand accent; dark stage uses cool ink slate glass instead of violet.
+- Cards, overlays, menus, select panels, and app shell consume glass surface / border / blur tokens.
+
 ## 0.4.1
 
 ### Added
