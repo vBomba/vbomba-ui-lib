@@ -32,18 +32,26 @@ export class VbConfirmDialogComponent {
   readonly confirmed = output<void>();
   readonly cancelled = output<void>();
 
+  private settledByAction = false;
+
   protected onConfirm(): void {
+    this.settledByAction = true;
     this.open.set(false);
     this.confirmed.emit();
   }
 
   protected onCancel(): void {
+    this.settledByAction = true;
     this.open.set(false);
     this.cancelled.emit();
   }
 
-  /** Backdrop, Escape, or header close — not the footer Cancel button. */
+  /** Backdrop, Escape, or header close — not the footer action buttons. */
   protected onClosed(): void {
+    if (this.settledByAction) {
+      this.settledByAction = false;
+      return;
+    }
     this.cancelled.emit();
   }
 }

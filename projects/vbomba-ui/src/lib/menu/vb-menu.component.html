@@ -15,6 +15,7 @@
       role="menu"
       [id]="menuId"
       [attr.aria-label]="ariaLabel()"
+      [ngStyle]="panelStyle()"
     >
       @for (item of items(); track item.id) {
         @if (item.dividerBefore) {

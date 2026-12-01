@@ -143,13 +143,11 @@
 }
 
 .vb-select__dropdown {
-  position: absolute;
-  z-index: 50;
-  top: calc(100% + 0.35rem);
-  left: 0;
-  right: 0;
+  /* Fixed escapes shell/drawer stacking so panels paint above the sidenav. */
+  position: fixed;
+  z-index: var(--vb-z-dropdown, 900);
   box-sizing: border-box;
-  max-height: 14rem;
+  max-height: min(14rem, calc(100vh - 1rem));
   overflow: auto;
   padding: 0.35rem;
   border: 1px solid var(--vb-color-border-default);

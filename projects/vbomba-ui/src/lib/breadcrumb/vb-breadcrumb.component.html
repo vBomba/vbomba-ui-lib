@@ -1,0 +1,27 @@
+<nav class="vb-breadcrumb" [attr.aria-label]="ariaLabel()">
+  <ol class="vb-breadcrumb__list">
+    @for (item of items(); track $index; let last = $last) {
+      <li class="vb-breadcrumb__item" [class.vb-breadcrumb__item--current]="isCurrent($index)">
+        @if (!isCurrent($index) && item.path) {
+          <a class="vb-breadcrumb__link" [routerLink]="item.path">
+            @if (item.iconClass) {
+              <i [class]="'vb-breadcrumb__icon ' + item.iconClass" aria-hidden="true"></i>
+            }
+            <span>{{ item.label }}</span>
+          </a>
+        } @else {
+          <span class="vb-breadcrumb__current" [attr.aria-current]="last ? 'page' : null">
+            @if (item.iconClass) {
+              <i [class]="'vb-breadcrumb__icon ' + item.iconClass" aria-hidden="true"></i>
+            }
+            <span>{{ item.label }}</span>
+          </span>
+        }
+
+        @if (!last) {
+          <span class="vb-breadcrumb__sep" aria-hidden="true">/</span>
+        }
+      </li>
+    }
+  </ol>
+</nav>

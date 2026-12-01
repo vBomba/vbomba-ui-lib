@@ -1,0 +1,50 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.vb-content-reveal {
+  position: relative;
+  display: grid;
+}
+
+.vb-content-reveal__layer {
+  grid-area: 1 / 1;
+  min-width: 0;
+  transition:
+    opacity var(--vb-motion-normal, 220ms) var(--vb-ease-standard, ease),
+    transform var(--vb-motion-normal, 220ms) var(--vb-ease-out, ease);
+}
+
+.vb-content-reveal__skeleton {
+  opacity: 0;
+  transform: translateY(4px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.vb-content-reveal__content {
+  opacity: 1;
+  transform: none;
+  z-index: 2;
+}
+
+.vb-content-reveal--loading .vb-content-reveal__skeleton {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  z-index: 2;
+}
+
+.vb-content-reveal--loading .vb-content-reveal__content {
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vb-content-reveal__layer {
+    transition-duration: 1ms;
+  }
+}

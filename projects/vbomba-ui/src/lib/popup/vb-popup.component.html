@@ -1,11 +1,18 @@
-@if (open()) {
-  <div class="vb-popup__backdrop" (click)="onBackdropClick()">
+@if (shown()) {
+  <div
+    class="vb-popup__backdrop"
+    [class.vb-popup__backdrop--out]="exiting()"
+    (click)="onBackdropClick()"
+  >
     <section
+      #panel
       class="vb-popup__panel"
+      [class.vb-popup__panel--out]="exiting()"
       role="dialog"
       aria-modal="true"
       [attr.aria-labelledby]="title() ? titleId : null"
       (click)="$event.stopPropagation()"
+      (animationend)="onPanelAnimationEnd($event)"
     >
       <header
         class="vb-popup__header"

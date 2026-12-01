@@ -1,11 +1,26 @@
 <div class="showcase">
   <vb-toast-stack />
-  <header class="showcase__hero">
-    <h1>vbomba-ui</h1>
-    <p class="showcase__lede">
-      Component library showcase — buttons, app shell, forms, feedback, and data display.
+  <vb-card class="showcase__section" aria-labelledby="sec-page-header">
+    <h2 id="sec-page-header">Page header &amp; breadcrumb</h2>
+    <p class="showcase__hint">
+      <code>vb-page-header</code> — <code>title</code>, optional <code>eyebrow</code> /
+      <code>description</code>, plus slots <code>vbPageHeaderNav</code> and
+      <code>vbPageHeaderActions</code>. <code>vb-breadcrumb</code> takes
+      <code>items</code> (<code>label</code>, optional <code>path</code> /
+      <code>iconClass</code>); the last crumb (or any without <code>path</code>) is current.
     </p>
-  </header>
+    <vb-page-header
+      eyebrow="Components"
+      title="Showcase"
+      description="Component library showcase — buttons, app shell, forms, feedback, and data display."
+    >
+      <vb-breadcrumb vbPageHeaderNav [items]="demoBreadcrumbs()" />
+      <div vbPageHeaderActions>
+        <vb-button variant="outlined" color="primary" label="Docs" iconClass="bx bx-book-open" />
+        <vb-button variant="filled" color="primary" label="New item" iconClass="bx bx-plus" />
+      </div>
+    </vb-page-header>
+  </vb-card>
 
   <vb-card class="showcase__section" aria-labelledby="sec-buttons">
     <h2 id="sec-buttons">Buttons</h2>
@@ -240,6 +255,60 @@
     </div>
   </vb-card>
 
+  <vb-card class="showcase__section" aria-labelledby="sec-skeleton">
+    <h2 id="sec-skeleton">Skeleton</h2>
+    <p class="showcase__hint">
+      <code>vb-skeleton</code> — placeholder loading next to <code>vb-loader</code> /
+      <code>vb-empty-state</code>. Variants: <code>text</code>, <code>title</code>,
+      <code>avatar</code>, <code>rect</code>, <code>button</code>. Optional
+      <code>lines</code>, <code>width</code>, <code>height</code>, and
+      <code>[animated]="false"</code>. Pair with <code>vb-content-reveal</code> and slots
+      <code>vbRevealSkeleton</code> / <code>vbRevealContent</code> for a crossfade.
+    </p>
+    <div class="showcase__skeleton-demo">
+      <div class="showcase__skeleton-row">
+        <vb-skeleton variant="avatar" aria-label="Loading avatar" />
+        <div class="showcase__skeleton-copy">
+          <vb-skeleton variant="title" />
+          <vb-skeleton variant="text" [lines]="3" />
+        </div>
+      </div>
+      <vb-skeleton variant="rect" height="5.5rem" aria-label="Loading media" />
+      <div class="showcase__row">
+        <vb-skeleton variant="button" />
+        <vb-skeleton variant="button" width="5rem" [animated]="false" />
+      </div>
+    </div>
+    <div class="showcase__controls showcase__controls--stack">
+      <span class="showcase__label">Content reveal</span>
+      <div class="showcase__row">
+        <vb-button
+          variant="outlined"
+          [label]="skeletonRevealLoading() ? 'Show content' : 'Show skeleton'"
+          (click)="skeletonRevealLoading.set(!skeletonRevealLoading())"
+        />
+      </div>
+      <vb-content-reveal [loading]="skeletonRevealLoading()">
+        <div vbRevealSkeleton class="showcase__skeleton-demo">
+          <div class="showcase__skeleton-row">
+            <vb-skeleton variant="avatar" />
+            <div class="showcase__skeleton-copy">
+              <vb-skeleton variant="title" />
+              <vb-skeleton variant="text" [lines]="2" />
+            </div>
+          </div>
+        </div>
+        <div vbRevealContent class="showcase__reveal-content">
+          <strong>Profile ready</strong>
+          <p class="showcase__hint">
+            Content fades in when <code>loading</code> becomes false — same motion tokens as
+            overlays.
+          </p>
+        </div>
+      </vb-content-reveal>
+    </div>
+  </vb-card>
+
   <vb-card class="showcase__section" aria-labelledby="sec-connection">
     <h2 id="sec-connection">Connection indicator</h2>
     <p class="showcase__hint">
@@ -451,7 +520,7 @@
   <vb-card class="showcase__section" aria-labelledby="sec-popup">
     <h2 id="sec-popup">Popup &amp; confirm</h2>
     <p class="showcase__hint">
-      <code>vb-popup</code> — animated dialog with header, Escape/backdrop close, and projected
+      <code>vb-popup</code> — enter/exit motion, focus trap, Escape/backdrop close, and projected
       footer actions. <code>vb-confirm-dialog</code> composes it with cancel/confirm buttons
       (<code>confirmTone</code>: <code>primary</code> | <code>danger</code>) and
       <code>confirmed</code> / <code>cancelled</code> outputs.

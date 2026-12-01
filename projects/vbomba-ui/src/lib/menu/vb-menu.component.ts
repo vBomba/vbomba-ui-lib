@@ -1,3 +1,4 @@
+import { NgStyle } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -12,6 +13,8 @@ import {
   output,
   signal,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { VbDropdownDismissService } from '../overlay/vb-dropdown-dismiss.service';
 import type { VbMenuItem } from './vb-menu-item';
 
 let nextMenuId = 0;
@@ -19,6 +22,7 @@ let nextMenuId = 0;
 @Component({
   selector: 'vb-menu',
   standalone: true,
+  imports: [NgStyle],
   templateUrl: './vb-menu.component.html',
   styleUrl: './vb-menu.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -26,6 +30,7 @@ let nextMenuId = 0;
 export class VbMenuComponent {
   private readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly dropdownDismiss = inject(VbDropdownDismissService);
 
   /** Two-way open state for the dropdown panel. */
   readonly open = model(false);
@@ -38,11 +43,19 @@ export class VbMenuComponent {
 
   protected readonly menuId = `vb-menu-${nextMenuId++}`;
   protected readonly activeIndex = signal(-1);
+  protected readonly panelStyle = signal<Record<string, string>>({});
 
   /** Ignore the same document click that opened the menu. */
   private ignoreDocumentClick = false;
+  private readonly dismissToken = Symbol('vb-menu');
 
   constructor() {
+    this.dropdownDismiss.dismissals$.pipe(takeUntilDestroyed()).subscribe((source) => {
+      if (source !== this.dismissToken && this.open()) {
+        this.close();
+      }
+    });
+
     // Capture-phase so Material button handlers cannot swallow the open toggle.
     afterNextRender(() => {
       const host = this.elementRef.nativeElement;
@@ -53,9 +66,16 @@ export class VbMenuComponent {
         }
         this.toggle(event);
       };
+      const onScroll = (): void => {
+        if (this.open()) {
+          this.close();
+        }
+      };
       host.addEventListener('click', onCaptureClick, true);
+      window.addEventListener('scroll', onScroll, true);
       this.destroyRef.onDestroy(() => {
         host.removeEventListener('click', onCaptureClick, true);
+        window.removeEventListener('scroll', onScroll, true);
       });
     });
   }
@@ -70,6 +90,17 @@ export class VbMenuComponent {
       return;
     }
     if (!this.elementRef.nativeElement.contains(event.target as Node)) {
+      const panel = document.getElementById(this.menuId);
+      if (panel?.contains(event.target as Node)) {
+        return;
+      }
+      this.close();
+    }
+  }
+
+  @HostListener('window:resize')
+  protected onWindowResize(): void {
+    if (this.open()) {
       this.close();
     }
   }
@@ -114,7 +145,7 @@ export class VbMenuComponent {
 
   protected toggle(event: Event): void {
     event.preventDefault();
-    event.stopPropagation();
+    // Do not stopPropagation — sibling dropdowns need document:click to close.
     if (this.disabled()) {
       return;
     }
@@ -122,9 +153,7 @@ export class VbMenuComponent {
       this.close();
       return;
     }
-    this.ignoreDocumentClick = true;
-    this.open.set(true);
-    this.activeIndex.set(this.firstEnabledIndex());
+    this.openMenu();
   }
 
   protected selectItem(item: VbMenuItem): void {
@@ -152,9 +181,38 @@ export class VbMenuComponent {
     return this.items().filter((item) => !item.disabled);
   }
 
+  private openMenu(): void {
+    this.dropdownDismiss.dismissOthers(this.dismissToken);
+    this.ignoreDocumentClick = true;
+    this.updatePanelPosition();
+    this.open.set(true);
+    this.activeIndex.set(this.firstEnabledIndex());
+  }
+
   private close(): void {
     this.open.set(false);
     this.activeIndex.set(-1);
+    this.panelStyle.set({});
+  }
+
+  private updatePanelPosition(): void {
+    const trigger =
+      this.elementRef.nativeElement.querySelector('.vb-menu__trigger') ??
+      this.elementRef.nativeElement;
+    const rect = trigger.getBoundingClientRect();
+    const gap = 6;
+    const style: Record<string, string> = {
+      top: `${Math.round(rect.bottom + gap)}px`,
+      minWidth: `${Math.max(Math.round(rect.width), 216)}px`,
+    };
+    if (this.align() === 'end') {
+      style['left'] = 'auto';
+      style['right'] = `${Math.round(window.innerWidth - rect.right)}px`;
+    } else {
+      style['left'] = `${Math.round(rect.left)}px`;
+      style['right'] = 'auto';
+    }
+    this.panelStyle.set(style);
   }
 
   private firstEnabledIndex(): number {

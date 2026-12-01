@@ -1,0 +1,25 @@
+<div
+  class="vb-skeleton"
+  [class.vb-skeleton--text]="variant() === 'text'"
+  [class.vb-skeleton--title]="variant() === 'title'"
+  [class.vb-skeleton--avatar]="variant() === 'avatar'"
+  [class.vb-skeleton--rect]="variant() === 'rect'"
+  [class.vb-skeleton--button]="variant() === 'button'"
+>
+  @if (variant() === 'text' || variant() === 'title') {
+    @for (line of lineIndexes(); track line; let last = $last; let count = $count) {
+      <span
+        class="vb-skeleton__bone vb-skeleton__bone--line"
+        [class.vb-skeleton__bone--last]="last && count > 1"
+        [style.width]="width() || null"
+        [style.height]="height() || null"
+      ></span>
+    }
+  } @else {
+    <span
+      class="vb-skeleton__bone"
+      [style.width]="width() || null"
+      [style.height]="height() || null"
+    ></span>
+  }
+</div>

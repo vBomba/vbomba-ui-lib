@@ -65,18 +65,18 @@
 
 :host ::ng-deep .vb-app-shell__container.mat-drawer-transition .mat-drawer-content {
   transition-duration: var(--vb-shell-drawer-ms) !important;
-  transition-timing-function: cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+  transition-timing-function: var(--vb-ease-standard, cubic-bezier(0.25, 0.8, 0.25, 1)) !important;
   transition-delay: 0ms !important;
 }
 
 :host ::ng-deep .vb-app-shell__container.mat-drawer-transition .mat-drawer-backdrop {
   transition-duration: var(--vb-shell-drawer-ms) !important;
-  transition-timing-function: cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+  transition-timing-function: var(--vb-ease-standard, cubic-bezier(0.25, 0.8, 0.25, 1)) !important;
 }
 
 :host ::ng-deep .vb-app-shell__container.mat-drawer-transition .mat-drawer {
   transition-duration: var(--vb-shell-drawer-ms) !important;
-  transition-timing-function: cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+  transition-timing-function: var(--vb-ease-standard, cubic-bezier(0.25, 0.8, 0.25, 1)) !important;
 }
 
 .vb-app-shell__sidenav {
@@ -85,7 +85,7 @@
   border-right: 1px solid var(--vb-color-border-default);
   background: var(--vb-color-surface-canvas);
   border-radius: 0 !important;
-  transition: width var(--vb-shell-drawer-ms) cubic-bezier(0.25, 0.8, 0.25, 1);
+  transition: width var(--vb-shell-drawer-ms) var(--vb-ease-standard, cubic-bezier(0.25, 0.8, 0.25, 1));
 }
 
 :host ::ng-deep .vb-app-shell__sidenav .mat-drawer-inner-container {

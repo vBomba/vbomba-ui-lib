@@ -12,6 +12,7 @@
   border: 1px solid var(--vb-color-border-default);
   background: color-mix(in srgb, var(--vb-color-surface-default) 35%, var(--vb-color-surface-muted));
   color: var(--vb-color-text-primary);
+  animation: vb-alert-in var(--vb-motion-normal, 220ms) var(--vb-ease-out, ease) both;
 }
 
 .vb-alert__main {
@@ -65,8 +66,8 @@
   color: var(--vb-color-text-muted);
   cursor: pointer;
   transition:
-    background-color 160ms ease,
-    color 160ms ease;
+    background-color var(--vb-motion-fast, 160ms) var(--vb-ease-standard, ease),
+    color var(--vb-motion-fast, 160ms) var(--vb-ease-standard, ease);
 }
 
 .vb-alert__dismiss-icon {
@@ -84,4 +85,26 @@
   box-shadow:
     0 0 0 1px var(--vb-color-action-primary),
     0 0 0 4px var(--vb-color-effect-ring-focus);
+}
+
+@keyframes vb-alert-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.25rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vb-alert {
+    animation-duration: 1ms;
+  }
+
+  .vb-alert__dismiss {
+    transition-duration: 1ms;
+  }
 }

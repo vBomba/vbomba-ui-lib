@@ -87,7 +87,7 @@ const IS_ACTIVE_OPTS = {
     trigger('vbMainRoute', [
       transition('* => *', [
         style({ opacity: 0, transform: 'translateY(10px)' }),
-        animate('240ms cubic-bezier(0.25, 0.8, 0.25, 1)', style({ opacity: 1, transform: 'none' })),
+        animate('220ms cubic-bezier(0.25, 0.8, 0.25, 1)', style({ opacity: 1, transform: 'none' })),
       ]),
     ]),
   ],

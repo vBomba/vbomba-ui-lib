@@ -3,6 +3,8 @@
  */
 
 export * from './lib/alert/vb-alert.component';
+export * from './lib/breadcrumb/vb-breadcrumb-item';
+export * from './lib/breadcrumb/vb-breadcrumb.component';
 export * from './lib/button/vb-button.component';
 export * from './lib/card/vb-card.component';
 export * from './lib/chatbot/vb-chatbot-message';
@@ -12,18 +14,21 @@ export * from './lib/checkbox/vb-checkbox.component';
 export * from './lib/chip/vb-chip.component';
 export * from './lib/confirm-dialog/vb-confirm-dialog.component';
 export * from './lib/connection-indicator/vb-connection-indicator.component';
+export * from './lib/content-reveal/vb-content-reveal.component';
 export * from './lib/empty-state/vb-empty-state.component';
 export * from './lib/hint/vb-hint.component';
 export * from './lib/input/vb-input.component';
 export * from './lib/loader/vb-loader.component';
 export * from './lib/menu/vb-menu-item';
 export * from './lib/menu/vb-menu.component';
+export * from './lib/page-header/vb-page-header.component';
 export * from './lib/paginator/vb-paginator.component';
 export * from './lib/radio-group/vb-radio-option';
 export * from './lib/radio-group/vb-radio-group.component';
 export * from './lib/popup/vb-popup.component';
 export * from './lib/search-field/vb-search-field.component';
 export * from './lib/select/vb-select.component';
+export * from './lib/skeleton/vb-skeleton.component';
 export * from './lib/slider/vb-slider.component';
 export * from './lib/textarea/vb-textarea.component';
 export * from './lib/toggle/vb-toggle.component';

@@ -17,3 +17,26 @@ body {
   min-height: 100%;
   font-family: 'Lexend', 'Lexend Fallback', sans-serif;
 }
+
+:root {
+  /* Overlay layers — keep dropdowns above shell chrome, below modal/toast. */
+  --vb-z-dropdown: 900;
+  --vb-z-popup: 1000;
+  --vb-z-toast: 1200;
+
+  /* Motion — shared durations / easing across overlays and page chrome. */
+  --vb-motion-fast: 160ms;
+  --vb-motion-normal: 220ms;
+  --vb-motion-slow: 280ms;
+  --vb-ease-standard: cubic-bezier(0.25, 0.8, 0.25, 1);
+  --vb-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --vb-ease-inout: cubic-bezier(0.42, 0.08, 0.58, 0.92);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --vb-motion-fast: 1ms;
+    --vb-motion-normal: 1ms;
+    --vb-motion-slow: 1ms;
+  }
+}

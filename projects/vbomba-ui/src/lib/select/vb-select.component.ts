@@ -1,8 +1,11 @@
+import { NgStyle } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   ElementRef,
   HostListener,
+  afterNextRender,
   booleanAttribute,
   computed,
   inject,
@@ -10,6 +13,8 @@ import {
   model,
   signal,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { VbDropdownDismissService } from '../overlay/vb-dropdown-dismiss.service';
 
 export interface VbSelectOption {
   value: string;
@@ -22,12 +27,15 @@ let nextSelectId = 0;
 @Component({
   selector: 'vb-select',
   standalone: true,
+  imports: [NgStyle],
   templateUrl: './vb-select.component.html',
   styleUrl: './vb-select.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class VbSelectComponent {
   private readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly dropdownDismiss = inject(VbDropdownDismissService);
 
   /** Two-way bound option value. */
   readonly value = model<string>('');
@@ -43,6 +51,10 @@ export class VbSelectComponent {
 
   protected readonly open = signal(false);
   protected readonly listboxId = `vb-select-listbox-${nextSelectId++}`;
+  protected readonly panelStyle = signal<Record<string, string>>({});
+
+  private ignoreDocumentClick = false;
+  private readonly dismissToken = Symbol('vb-select');
 
   protected readonly selectedOption = computed(() =>
     this.options().find((opt) => opt.value === this.value()),
@@ -54,10 +66,50 @@ export class VbSelectComponent {
 
   protected readonly isPlaceholder = computed(() => !this.selectedOption());
 
+  constructor() {
+    this.dropdownDismiss.dismissals$.pipe(takeUntilDestroyed()).subscribe((source) => {
+      if (source !== this.dismissToken && this.open()) {
+        this.close();
+      }
+    });
+
+    afterNextRender(() => {
+      const onScroll = (): void => {
+        if (this.open()) {
+          this.close();
+        }
+      };
+      window.addEventListener('scroll', onScroll, true);
+      this.destroyRef.onDestroy(() => {
+        window.removeEventListener('scroll', onScroll, true);
+      });
+    });
+  }
+
   @HostListener('document:click', ['$event'])
   protected onDocumentClick(event: MouseEvent): void {
-    if (!this.elementRef.nativeElement.contains(event.target as Node)) {
-      this.open.set(false);
+    if (this.ignoreDocumentClick) {
+      this.ignoreDocumentClick = false;
+      return;
+    }
+    if (!this.open()) {
+      return;
+    }
+    const target = event.target as Node;
+    if (this.elementRef.nativeElement.contains(target)) {
+      return;
+    }
+    const panel = document.getElementById(this.listboxId);
+    if (panel?.contains(target)) {
+      return;
+    }
+    this.close();
+  }
+
+  @HostListener('window:resize')
+  protected onWindowResize(): void {
+    if (this.open()) {
+      this.close();
     }
   }
 
@@ -66,9 +118,14 @@ export class VbSelectComponent {
   }
 
   protected toggleOpen(): void {
-    if (!this.disabled()) {
-      this.open.update((open) => !open);
+    if (this.disabled()) {
+      return;
     }
+    if (this.open()) {
+      this.close();
+      return;
+    }
+    this.openPanel();
   }
 
   protected selectOption(option: VbSelectOption): void {
@@ -77,7 +134,7 @@ export class VbSelectComponent {
     }
 
     this.value.set(option.value);
-    this.open.set(false);
+    this.close();
   }
 
   protected onTriggerKeydown(event: KeyboardEvent): void {
@@ -86,13 +143,38 @@ export class VbSelectComponent {
     }
 
     if (event.key === 'Escape') {
-      this.open.set(false);
+      this.close();
       return;
     }
 
     if (event.key === 'Enter' || event.key === ' ' || event.key === 'ArrowDown') {
       event.preventDefault();
-      this.open.set(true);
+      this.openPanel();
     }
+  }
+
+  private openPanel(): void {
+    this.dropdownDismiss.dismissOthers(this.dismissToken);
+    this.ignoreDocumentClick = true;
+    this.updatePanelPosition();
+    this.open.set(true);
+  }
+
+  private close(): void {
+    this.open.set(false);
+    this.panelStyle.set({});
+  }
+
+  private updatePanelPosition(): void {
+    const trigger =
+      this.elementRef.nativeElement.querySelector('.vb-select__trigger') ??
+      this.elementRef.nativeElement;
+    const rect = trigger.getBoundingClientRect();
+    const gap = 6;
+    this.panelStyle.set({
+      top: `${Math.round(rect.bottom + gap)}px`,
+      left: `${Math.round(rect.left)}px`,
+      width: `${Math.round(rect.width)}px`,
+    });
   }
 }

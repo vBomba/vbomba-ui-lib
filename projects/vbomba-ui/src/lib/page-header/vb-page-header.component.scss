@@ -1,0 +1,125 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.vb-page-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.vb-page-header__nav {
+  animation: vb-page-header-nav-in var(--vb-motion-normal, 220ms) var(--vb-ease-out, ease) both;
+}
+
+.vb-page-header__nav:empty {
+  display: none;
+}
+
+.vb-page-header__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.85rem 1.25rem;
+}
+
+.vb-page-header__copy {
+  flex: 1 1 16rem;
+  min-width: 0;
+  animation: vb-page-header-copy-in var(--vb-motion-slow, 280ms) var(--vb-ease-out, ease) both;
+  animation-delay: 40ms;
+}
+
+.vb-page-header__eyebrow {
+  margin: 0 0 0.35rem;
+  color: var(--vb-color-text-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.vb-page-header__title {
+  margin: 0;
+  color: var(--vb-color-text-primary);
+  font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.75rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.vb-page-header__description {
+  margin: 0.45rem 0 0;
+  max-width: 54ch;
+  color: var(--vb-color-text-muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.vb-page-header__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  flex: 0 1 auto;
+  animation: vb-page-header-actions-in var(--vb-motion-normal, 220ms) var(--vb-ease-out, ease) both;
+  animation-delay: 70ms;
+}
+
+.vb-page-header__actions:empty {
+  display: none;
+}
+
+:host ::ng-deep .vb-page-header__actions [vbPageHeaderActions],
+:host ::ng-deep .vb-page-header__nav [vbPageHeaderNav] {
+  display: contents;
+}
+
+@keyframes vb-page-header-nav-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.25rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes vb-page-header-copy-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.4rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes vb-page-header-actions-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.3rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vb-page-header__nav,
+  .vb-page-header__copy,
+  .vb-page-header__actions {
+    animation-duration: 1ms;
+    animation-delay: 0ms;
+  }
+}

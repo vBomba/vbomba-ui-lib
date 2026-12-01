@@ -26,7 +26,12 @@
     }
 
     @if (open()) {
-      <div class="vb-select__dropdown" [id]="listboxId" role="listbox">
+      <div
+        class="vb-select__dropdown"
+        [id]="listboxId"
+        role="listbox"
+        [ngStyle]="panelStyle()"
+      >
         @for (opt of options(); track opt.value) {
           <button
             class="vb-select__option"

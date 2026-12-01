@@ -2,7 +2,7 @@
 
 .vb-toast-stack {
   position: fixed;
-  z-index: 1200;
+  z-index: var(--vb-z-toast, 1200);
   width: min(22rem, calc(100vw - 1.5rem));
   display: flex;
   flex-direction: column;
@@ -50,12 +50,18 @@
   max-height: none;
   overflow: visible;
   border-radius: var(--vb-radius-control);
+  animation: vb-toast-in-top var(--vb-motion-normal, 220ms) var(--vb-ease-out, ease) both;
   transition:
-    margin-top 200ms ease,
-    margin-bottom 200ms ease,
-    box-shadow 200ms ease,
-    transform 200ms ease;
+    margin-top var(--vb-motion-normal, 220ms) var(--vb-ease-standard, ease),
+    margin-bottom var(--vb-motion-normal, 220ms) var(--vb-ease-standard, ease),
+    box-shadow var(--vb-motion-normal, 220ms) var(--vb-ease-standard, ease),
+    transform var(--vb-motion-normal, 220ms) var(--vb-ease-standard, ease);
   box-shadow: var(--vb-color-effect-shadow-xs);
+}
+
+.vb-toast-stack--bottom-right .vb-toast-stack__item,
+.vb-toast-stack--bottom-left .vb-toast-stack__item {
+  animation-name: vb-toast-in-bottom;
 }
 
 .vb-toast-stack__item:hover {
@@ -139,8 +145,8 @@
   color: var(--vb-color-text-muted);
   cursor: pointer;
   transition:
-    background-color 160ms ease,
-    color 160ms ease;
+    background-color var(--vb-motion-fast, 160ms) var(--vb-ease-standard, ease),
+    color var(--vb-motion-fast, 160ms) var(--vb-ease-standard, ease);
 }
 
 .vb-toast-stack__dismiss-icon {
@@ -239,5 +245,40 @@
 
   to {
     transform: scaleX(0);
+  }
+}
+
+@keyframes vb-toast-in-top {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes vb-toast-in-bottom {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vb-toast-stack__item {
+    animation-duration: 1ms;
+    transition-duration: 1ms;
+  }
+
+  .vb-toast-stack__dismiss {
+    transition-duration: 1ms;
   }
 }

@@ -1,0 +1,14 @@
+<div class="vb-content-reveal" [class.vb-content-reveal--loading]="loading()">
+  <div
+    class="vb-content-reveal__layer vb-content-reveal__skeleton"
+    [attr.aria-hidden]="loading() ? null : 'true'"
+  >
+    <ng-content select="[vbRevealSkeleton]" />
+  </div>
+  <div
+    class="vb-content-reveal__layer vb-content-reveal__content"
+    [attr.aria-hidden]="loading() ? 'true' : null"
+  >
+    <ng-content select="[vbRevealContent]" />
+  </div>
+</div>

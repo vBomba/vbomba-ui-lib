@@ -5,14 +5,18 @@
 .vb-popup__backdrop {
   position: fixed;
   inset: 0;
-  z-index: 1000;
+  z-index: var(--vb-z-popup, 1000);
   display: grid;
   place-items: center;
   box-sizing: border-box;
   padding: 1rem;
   background: color-mix(in srgb, var(--vb-color-surface-canvas) 72%, transparent);
   backdrop-filter: blur(8px);
-  animation: vb-popup-backdrop-in 180ms ease-out both;
+  animation: vb-popup-backdrop-in var(--vb-motion-fast, 160ms) ease-out both;
+}
+
+.vb-popup__backdrop--out {
+  animation: vb-popup-backdrop-out var(--vb-motion-fast, 160ms) ease-in both;
 }
 
 .vb-popup__panel {
@@ -26,7 +30,11 @@
   background: var(--vb-color-surface-default);
   color: var(--vb-color-text-primary);
   box-shadow: var(--vb-color-effect-shadow-card-hover);
-  animation: vb-popup-panel-in 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: vb-popup-panel-in var(--vb-motion-normal, 220ms) var(--vb-ease-out, ease) both;
+}
+
+.vb-popup__panel--out {
+  animation: vb-popup-panel-out var(--vb-motion-fast, 160ms) ease-in both;
 }
 
 .vb-popup__header {
@@ -80,10 +88,10 @@
   cursor: pointer;
   box-shadow: 0 0 0 1px var(--vb-color-border-default);
   transition:
-    background-color 180ms ease,
-    color 180ms ease,
-    box-shadow 180ms ease,
-    transform 180ms ease;
+    background-color var(--vb-motion-fast, 160ms) ease,
+    color var(--vb-motion-fast, 160ms) ease,
+    box-shadow var(--vb-motion-fast, 160ms) ease,
+    transform var(--vb-motion-fast, 160ms) ease;
 }
 
 .vb-popup__close:hover {
@@ -157,6 +165,16 @@
   }
 }
 
+@keyframes vb-popup-backdrop-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
 @keyframes vb-popup-panel-in {
   from {
     opacity: 0;
@@ -166,6 +184,18 @@
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes vb-popup-panel-out {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(0.5rem) scale(0.98);
   }
 }
 
@@ -188,5 +218,9 @@
   .vb-popup__backdrop,
   .vb-popup__panel {
     animation-duration: 1ms;
+  }
+
+  .vb-popup__close {
+    transition-duration: 1ms;
   }
 }

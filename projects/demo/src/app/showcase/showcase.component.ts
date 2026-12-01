@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, model, signal } from '@angular/core';
 import {
   VbAlertComponent,
+  VbBreadcrumbComponent,
   VbButtonComponent,
   VbCardComponent,
   VbChatbotComponent,
@@ -8,16 +9,19 @@ import {
   VbChipComponent,
   VbConfirmDialogComponent,
   VbConnectionIndicatorComponent,
+  VbContentRevealComponent,
   VbEmptyStateComponent,
   VbHintComponent,
   VbInputComponent,
   VbLoaderComponent,
   VbMenuComponent,
+  VbPageHeaderComponent,
   VbPaginatorComponent,
   VbPopupComponent,
   VbRadioGroupComponent,
   VbSearchFieldComponent,
   VbSelectComponent,
+  VbSkeletonComponent,
   VbSliderComponent,
   VbSimpleTableComponent,
   VbTabsComponent,
@@ -27,6 +31,7 @@ import {
   VbToastStackService,
   VbToggleComponent,
   VbTreePagePickerComponent,
+  type VbBreadcrumbItem,
   type VbMenuItem,
   type VbTabItem,
   type VbChatbotComposerAttachment,
@@ -73,6 +78,7 @@ interface ShowcaseChatConversation {
   standalone: true,
   imports: [
     VbAlertComponent,
+    VbBreadcrumbComponent,
     VbButtonComponent,
     VbCardComponent,
     VbChatbotComponent,
@@ -80,16 +86,19 @@ interface ShowcaseChatConversation {
     VbChipComponent,
     VbConfirmDialogComponent,
     VbConnectionIndicatorComponent,
+    VbContentRevealComponent,
     VbEmptyStateComponent,
     VbHintComponent,
     VbInputComponent,
     VbLoaderComponent,
     VbMenuComponent,
+    VbPageHeaderComponent,
     VbPaginatorComponent,
     VbPopupComponent,
     VbRadioGroupComponent,
     VbSearchFieldComponent,
     VbSelectComponent,
+    VbSkeletonComponent,
     VbSliderComponent,
     VbSimpleTableComponent,
     VbTabsComponent,
@@ -108,6 +117,7 @@ export class ShowcaseComponent {
 
   protected readonly popupOpen = model(false);
   protected readonly confirmOpen = model(false);
+  protected readonly skeletonRevealLoading = signal(true);
   protected readonly searchQuery = model('');
   protected readonly lastMenuAction = signal<string>('none');
   protected readonly lastSearchSubmit = signal<string>('—');
@@ -132,6 +142,11 @@ export class ShowcaseComponent {
     { id: 'share', label: 'Share', iconClass: 'bx bx-share-alt' },
     { id: 'archive', label: 'Archive', iconClass: 'bx bx-archive', disabled: true },
     { id: 'delete', label: 'Delete', iconClass: 'bx bx-trash', danger: true, dividerBefore: true },
+  ]);
+  protected readonly demoBreadcrumbs = signal<VbBreadcrumbItem[]>([
+    { label: 'Library', path: '/showcase', iconClass: 'bx bx-home-alt' },
+    { label: 'Components', path: '/showcase' },
+    { label: 'Showcase' },
   ]);
   protected readonly demoTabItems = signal<VbTabItem[]>([
     { value: 'overview', label: 'Overview', iconClass: 'bx bx-grid-alt' },
