@@ -326,16 +326,7 @@
   color: var(--vb-color-action-primary) !important;
 }
 
-:host ::ng-deep .vb-app-shell__nav--active .vb-app-shell__nav-icon {
-  color: var(--vb-color-action-primary-strong) !important;
-}
-
-:host ::ng-deep .vb-app-shell__nav--active .vb-app-shell__nav-label {
-  color: var(--vb-color-action-primary-strong) !important;
-  font-weight: 600;
-}
-
-:host ::ng-deep .vb-app-shell__nav--active {
+:host ::ng-deep .vb-app-shell__sidenav .mat-mdc-list-item.vb-app-shell__nav--active {
   background: color-mix(
     in srgb,
     var(--vb-color-action-primary) 16%,
@@ -343,13 +334,34 @@
   ) !important;
 }
 
-:host ::ng-deep .vb-app-shell__nav--branch .vb-app-shell__nav-icon,
-:host ::ng-deep .vb-app-shell__nav--branch .vb-app-shell__nav-chevron {
+:host ::ng-deep .vb-app-shell__sidenav .mat-mdc-list-item.vb-app-shell__nav--active .vb-app-shell__nav-icon {
   color: var(--vb-color-action-primary-strong) !important;
 }
 
-:host ::ng-deep .vb-app-shell__nav--branch .vb-app-shell__nav-label {
+:host ::ng-deep .vb-app-shell__sidenav .mat-mdc-list-item.vb-app-shell__nav--active .vb-app-shell__nav-label {
   color: var(--vb-color-action-primary-strong) !important;
+  font-weight: 600;
+}
+
+/*
+ * Active path ancestors: keep hierarchy quiet.
+ * Only the leaf (--active) gets a filled chip; parents stay readable via weight + icon tint.
+ */
+:host ::ng-deep .vb-app-shell__sidenav .mat-mdc-list-item.vb-app-shell__nav--branch:not(.vb-app-shell__nav--nested) {
+  background: transparent !important;
+}
+
+:host ::ng-deep .vb-app-shell__sidenav .mat-mdc-list-item.vb-app-shell__nav--branch .vb-app-shell__nav-icon,
+:host ::ng-deep .vb-app-shell__sidenav
+  .mat-mdc-list-item.vb-app-shell__nav--branch
+  .vb-app-shell__nav-chevron {
+  color: var(--vb-color-action-primary) !important;
+}
+
+:host ::ng-deep .vb-app-shell__sidenav
+  .mat-mdc-list-item.vb-app-shell__nav--branch
+  .vb-app-shell__nav-label {
+  color: var(--vb-color-text-primary) !important;
   font-weight: 600;
 }
 

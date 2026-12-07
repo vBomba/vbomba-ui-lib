@@ -5,6 +5,7 @@ import {
   DestroyRef,
   ElementRef,
   HostListener,
+  Injector,
   afterNextRender,
   booleanAttribute,
   inject,
@@ -16,6 +17,10 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { VbDropdownDismissService } from '../overlay/vb-dropdown-dismiss.service';
 import type { VbMenuItem } from './vb-menu-item';
+
+const PANEL_TRIGGER_GAP_PX = 6;
+const PANEL_VIEWPORT_GAP_PX = 8;
+const PANEL_ESTIMATED_HEIGHT_PX = 280;
 
 let nextMenuId = 0;
 
@@ -30,6 +35,7 @@ let nextMenuId = 0;
 export class VbMenuComponent {
   private readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly injector = inject(Injector);
   private readonly dropdownDismiss = inject(VbDropdownDismissService);
 
   /** Two-way open state for the dropdown panel. */
@@ -66,16 +72,26 @@ export class VbMenuComponent {
         }
         this.toggle(event);
       };
-      const onScroll = (): void => {
-        if (this.open()) {
-          this.close();
+      const onScroll = (event: Event): void => {
+        if (!this.open()) {
+          return;
         }
+        const panel = document.getElementById(this.menuId);
+        const target = event.target;
+        if (panel && (target === panel || (target instanceof Node && panel.contains(target)))) {
+          return;
+        }
+        this.close();
       };
       host.addEventListener('click', onCaptureClick, true);
       window.addEventListener('scroll', onScroll, true);
       this.destroyRef.onDestroy(() => {
         host.removeEventListener('click', onCaptureClick, true);
         window.removeEventListener('scroll', onScroll, true);
+        const panel = document.getElementById(this.menuId);
+        if (panel?.parentElement === document.body) {
+          panel.remove();
+        }
       });
     });
   }
@@ -184,9 +200,10 @@ export class VbMenuComponent {
   private openMenu(): void {
     this.dropdownDismiss.dismissOthers(this.dismissToken);
     this.ignoreDocumentClick = true;
-    this.updatePanelPosition();
+    this.updatePanelPosition(PANEL_ESTIMATED_HEIGHT_PX);
     this.open.set(true);
     this.activeIndex.set(this.firstEnabledIndex());
+    afterNextRender(() => this.attachPanelToBody(), { injector: this.injector });
   }
 
   private close(): void {
@@ -195,23 +212,63 @@ export class VbMenuComponent {
     this.panelStyle.set({});
   }
 
-  private updatePanelPosition(): void {
+  private attachPanelToBody(): void {
+    if (!this.open()) {
+      return;
+    }
+    const panel = document.getElementById(this.menuId);
+    if (!panel) {
+      return;
+    }
+    if (panel.parentElement !== document.body) {
+      document.body.appendChild(panel);
+    }
+    this.updatePanelPosition(panel.getBoundingClientRect().height);
+  }
+
+  private updatePanelPosition(panelHeightPx: number): void {
     const trigger =
       this.elementRef.nativeElement.querySelector('.vb-menu__trigger') ??
       this.elementRef.nativeElement;
     const rect = trigger.getBoundingClientRect();
-    const gap = 6;
-    const style: Record<string, string> = {
-      top: `${Math.round(rect.bottom + gap)}px`,
-      minWidth: `${Math.max(Math.round(rect.width), 216)}px`,
-    };
-    if (this.align() === 'end') {
-      style['left'] = 'auto';
-      style['right'] = `${Math.round(window.innerWidth - rect.right)}px`;
+    const gap = PANEL_TRIGGER_GAP_PX;
+    const edge = PANEL_VIEWPORT_GAP_PX;
+    const minWidth = Math.max(Math.round(rect.width), 216);
+
+    const spaceBelow = window.innerHeight - rect.bottom - gap - edge;
+    const spaceAbove = rect.top - gap - edge;
+    const placeAbove =
+      panelHeightPx > spaceBelow &&
+      spaceAbove > spaceBelow &&
+      spaceAbove >= Math.min(panelHeightPx, 120);
+
+    let top: number;
+    if (placeAbove) {
+      top = Math.max(edge, Math.round(rect.top - gap - panelHeightPx));
     } else {
-      style['left'] = `${Math.round(rect.left)}px`;
+      top = Math.round(rect.bottom + gap);
+      if (top + panelHeightPx > window.innerHeight - edge) {
+        top = Math.max(edge, window.innerHeight - panelHeightPx - edge);
+      }
+    }
+
+    const style: Record<string, string> = {
+      top: `${top}px`,
+      minWidth: `${minWidth}px`,
+    };
+
+    if (this.align() === 'end') {
+      const right = Math.round(window.innerWidth - rect.right);
+      style['left'] = 'auto';
+      style['right'] = `${Math.max(edge, right)}px`;
+    } else {
+      let left = Math.round(rect.left);
+      const maxLeft = Math.max(edge, window.innerWidth - minWidth - edge);
+      left = Math.min(Math.max(edge, left), maxLeft);
+      style['left'] = `${left}px`;
       style['right'] = 'auto';
     }
+
     this.panelStyle.set(style);
   }
 

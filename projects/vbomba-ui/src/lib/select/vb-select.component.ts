@@ -5,6 +5,7 @@ import {
   DestroyRef,
   ElementRef,
   HostListener,
+  Injector,
   afterNextRender,
   booleanAttribute,
   computed,
@@ -22,6 +23,10 @@ export interface VbSelectOption {
   disabled?: boolean;
 }
 
+const PANEL_TRIGGER_GAP_PX = 6;
+const PANEL_VIEWPORT_GAP_PX = 8;
+const PANEL_ESTIMATED_HEIGHT_PX = 224;
+
 let nextSelectId = 0;
 
 @Component({
@@ -35,6 +40,7 @@ let nextSelectId = 0;
 export class VbSelectComponent {
   private readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly injector = inject(Injector);
   private readonly dropdownDismiss = inject(VbDropdownDismissService);
 
   /** Two-way bound option value. */
@@ -74,14 +80,26 @@ export class VbSelectComponent {
     });
 
     afterNextRender(() => {
-      const onScroll = (): void => {
-        if (this.open()) {
-          this.close();
+      const onScroll = (event: Event): void => {
+        if (!this.open()) {
+          return;
         }
+        // Capture-phase window scroll also sees the panel's own overflow scroll;
+        // keep the panel open while the user scrolls options inside it.
+        const panel = document.getElementById(this.listboxId);
+        const target = event.target;
+        if (panel && (target === panel || (target instanceof Node && panel.contains(target)))) {
+          return;
+        }
+        this.close();
       };
       window.addEventListener('scroll', onScroll, true);
       this.destroyRef.onDestroy(() => {
         window.removeEventListener('scroll', onScroll, true);
+        const panel = document.getElementById(this.listboxId);
+        if (panel?.parentElement === document.body) {
+          panel.remove();
+        }
       });
     });
   }
@@ -156,8 +174,9 @@ export class VbSelectComponent {
   private openPanel(): void {
     this.dropdownDismiss.dismissOthers(this.dismissToken);
     this.ignoreDocumentClick = true;
-    this.updatePanelPosition();
+    this.updatePanelPosition(PANEL_ESTIMATED_HEIGHT_PX);
     this.open.set(true);
+    afterNextRender(() => this.attachPanelToBody(), { injector: this.injector });
   }
 
   private close(): void {
@@ -165,16 +184,54 @@ export class VbSelectComponent {
     this.panelStyle.set({});
   }
 
-  private updatePanelPosition(): void {
+  private attachPanelToBody(): void {
+    if (!this.open()) {
+      return;
+    }
+    const panel = document.getElementById(this.listboxId);
+    if (!panel) {
+      return;
+    }
+    if (panel.parentElement !== document.body) {
+      document.body.appendChild(panel);
+    }
+    this.updatePanelPosition(panel.getBoundingClientRect().height);
+  }
+
+  private updatePanelPosition(panelHeightPx: number): void {
     const trigger =
       this.elementRef.nativeElement.querySelector('.vb-select__trigger') ??
       this.elementRef.nativeElement;
     const rect = trigger.getBoundingClientRect();
-    const gap = 6;
+    const gap = PANEL_TRIGGER_GAP_PX;
+    const edge = PANEL_VIEWPORT_GAP_PX;
+    const panelWidth = Math.round(rect.width);
+
+    let left = Math.round(rect.left);
+    const maxLeft = Math.max(edge, window.innerWidth - panelWidth - edge);
+    left = Math.min(Math.max(edge, left), maxLeft);
+
+    const spaceBelow = window.innerHeight - rect.bottom - gap - edge;
+    const spaceAbove = rect.top - gap - edge;
+    const placeAbove =
+      panelHeightPx > spaceBelow &&
+      spaceAbove > spaceBelow &&
+      spaceAbove >= Math.min(panelHeightPx, 120);
+
+    let top: number;
+    if (placeAbove) {
+      top = Math.max(edge, Math.round(rect.top - gap - panelHeightPx));
+    } else {
+      top = Math.round(rect.bottom + gap);
+      if (top + panelHeightPx > window.innerHeight - edge) {
+        top = Math.max(edge, window.innerHeight - panelHeightPx - edge);
+      }
+    }
+
     this.panelStyle.set({
-      top: `${Math.round(rect.bottom + gap)}px`,
-      left: `${Math.round(rect.left)}px`,
-      width: `${Math.round(rect.width)}px`,
+      top: `${top}px`,
+      left: `${left}px`,
+      width: `${panelWidth}px`,
     });
   }
 }

@@ -3,7 +3,7 @@ import { ChangeDetectionStrategy, Component, booleanAttribute, input } from '@an
 let nextFormFieldId = 0;
 
 /**
- * Label + control + hint/error shell for `vb-input`, `vb-select`, `vb-textarea`, `vb-search-field`.
+ * Label + control + hint/error shell for `vb-input`, `vb-select`, `vb-datepicker`, `vb-textarea`, `vb-search-field`.
  */
 @Component({
   selector: 'vb-form-field',

@@ -51,6 +51,7 @@
 :host ::ng-deep .vb-form-field--invalid .vb-input__field,
 :host ::ng-deep .vb-form-field--invalid .vb-textarea__field,
 :host ::ng-deep .vb-form-field--invalid .vb-select__trigger,
+:host ::ng-deep .vb-form-field--invalid .vb-datepicker__trigger,
 :host ::ng-deep .vb-form-field--invalid .vb-search-field {
   box-shadow:
     0 0 0 1px var(--vb-color-action-destructive),

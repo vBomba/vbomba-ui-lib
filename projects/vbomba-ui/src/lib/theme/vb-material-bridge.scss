@@ -3,7 +3,11 @@
  * All colors go through var(--vb-color-*) / var(--vb-palette-*).
  */
 
-button:not(.vb-tab),
+button:not(.vb-tab):not(.vb-select__trigger):not(.vb-select__option):not(
+    .vb-datepicker__trigger
+  ):not(.vb-datepicker__day):not(.vb-datepicker__nav):not(.vb-datepicker__today):not(
+    .vb-menu__item
+  ),
 .mat-mdc-raised-button,
 .mat-mdc-outlined-button,
 .mat-mdc-unelevated-button {

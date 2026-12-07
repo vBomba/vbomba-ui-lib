@@ -46,11 +46,8 @@
   background: transparent;
   border: none;
   box-shadow: none;
-}
-
-.vb-card__tabs ::ng-deep vb-tabs {
-  display: block;
-  line-height: normal;
+  position: relative;
+  z-index: 1;
 }
 
 .vb-card__tabs--sticky {
@@ -63,9 +60,23 @@
   background: transparent;
 }
 
+.vb-card__tabs ::ng-deep vb-tabs {
+  display: block;
+  width: 100%;
+  line-height: normal;
+}
+
 .vb-card__tabs ::ng-deep .vb-tabs {
+  display: flex;
+  flex-wrap: nowrap;
   gap: 0;
   align-items: flex-end;
+  width: 100%;
+}
+
+/* Let the real button participate in the tab flex row (avoids 1px host/button mismatch). */
+.vb-card__tabs ::ng-deep vb-tab {
+  display: contents;
 }
 
 .vb-card__tabs ::ng-deep button.vb-tab {
@@ -78,17 +89,18 @@
   flex: 0 0 auto;
   width: 100%;
   min-height: min-content;
-  margin-top: -1px;
+  margin-top: 0;
   padding: 0.85rem 1.25rem 1.5rem;
   background: var(--vb-color-surface-default);
   border: 1px solid var(--vb-color-border-glass, var(--vb-color-border-default));
   border-radius: 0 var(--vb-radius-md) var(--vb-radius-md) var(--vb-radius-md);
-  box-shadow:
-    var(--vb-color-effect-shadow-card),
-    var(--vb-color-effect-glass-inset, none);
+  /* Depth without full hairline ring / top glass-inset (those redraw under --active). */
+  box-shadow: var(--vb-color-effect-shadow-xs);
   backdrop-filter: blur(var(--vb-color-effect-blur, 0px));
   -webkit-backdrop-filter: blur(var(--vb-color-effect-blur, 0px));
   color: var(--vb-color-text-primary);
+  position: relative;
+  z-index: 0;
 }
 
 .vb-card__body--scrollable {

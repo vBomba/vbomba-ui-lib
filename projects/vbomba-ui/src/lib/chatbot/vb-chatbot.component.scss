@@ -281,13 +281,13 @@
 }
 
 .vb-chatbot__message {
-  max-width: min(86%, 44ch);
-  padding: 0.48rem 0.62rem;
-  line-height: 1.3;
+  max-width: min(90%, 48ch);
+  padding: 0.85rem 1.05rem;
+  line-height: 1.35;
   font-size: 0.84rem;
   display: flex;
   flex-direction: column;
-  gap: 0.22rem;
+  gap: 0.4rem;
 }
 
 .vb-chatbot__message-text--plain {
@@ -955,22 +955,60 @@
 
 .vb-chatbot__message--assistant {
   align-self: flex-start;
-  max-width: min(94%, 52ch);
-  background: var(--vb-color-surface-muted);
-  border: 1px solid var(--vb-color-border-default);
-  border-radius: 0.75rem 0.75rem 0.75rem 0;
+  max-width: min(96%, 58ch);
+  /* Frosted: translucent fill so blur reads; denser than menu (~72%) for body text. */
+  background: color-mix(in srgb, var(--vb-color-surface-overlay) 72%, transparent);
+  border: 1px solid var(--vb-color-border-glass, var(--vb-color-border-default));
+  border-radius: 0.85rem 0.85rem 0.85rem 0.2rem;
+  box-shadow: var(
+    --vb-color-effect-glass-inset-strong,
+    var(--vb-color-effect-glass-inset, none)
+  );
+  backdrop-filter: blur(var(--vb-color-effect-blur-strong, var(--vb-color-effect-blur, 0px)))
+    saturate(1.2);
+  -webkit-backdrop-filter: blur(var(--vb-color-effect-blur-strong, var(--vb-color-effect-blur, 0px)))
+    saturate(1.2);
 }
 
 .vb-chatbot__message--assistant.vb-chatbot__message--streaming {
   border-color: color-mix(in srgb, var(--vb-color-action-primary) 28%, var(--vb-color-border-default));
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--vb-color-action-primary) 12%, transparent);
+  box-shadow:
+    var(--vb-color-effect-glass-inset-strong, var(--vb-color-effect-glass-inset, none)),
+    inset 0 0 0 1px color-mix(in srgb, var(--vb-color-action-primary) 12%, transparent);
 }
 
 .vb-chatbot__message--user {
   align-self: flex-end;
-  background: color-mix(in srgb, var(--vb-color-action-primary) 16%, var(--vb-color-surface-default));
-  border: 1px solid color-mix(in srgb, var(--vb-color-action-primary) 32%, var(--vb-color-border-default));
-  border-radius: 0.75rem 0.75rem 0 0.75rem;
+  max-width: min(92%, 52ch);
+  background: color-mix(
+    in srgb,
+    var(--vb-color-action-primary) 14%,
+    color-mix(in srgb, var(--vb-color-surface-overlay) 72%, transparent)
+  );
+  border: 1px solid color-mix(in srgb, var(--vb-color-action-primary) 32%, var(--vb-color-border-glass, var(--vb-color-border-default)));
+  border-radius: 0.85rem 0.85rem 0.2rem 0.85rem;
+  box-shadow: var(
+    --vb-color-effect-glass-inset-strong,
+    var(--vb-color-effect-glass-inset, none)
+  );
+  backdrop-filter: blur(var(--vb-color-effect-blur-strong, var(--vb-color-effect-blur, 0px)))
+    saturate(1.2);
+  -webkit-backdrop-filter: blur(var(--vb-color-effect-blur-strong, var(--vb-color-effect-blur, 0px)))
+    saturate(1.2);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .vb-chatbot__message--assistant {
+    background: var(--vb-color-surface-overlay);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .vb-chatbot__message--user {
+    background: color-mix(in srgb, var(--vb-color-action-primary) 16%, var(--vb-color-surface-overlay));
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
 }
 
 .vb-chatbot__message--system {
@@ -978,7 +1016,7 @@
   color: var(--vb-color-text-muted);
   background: transparent;
   border: 1px dashed var(--vb-color-border-default);
-  border-radius: 0.75rem;
+  border-radius: 0.85rem;
 }
 
 .vb-chatbot__typing {

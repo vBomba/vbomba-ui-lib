@@ -1,0 +1,94 @@
+<div class="vb-datepicker__wrap">
+  <button
+    class="vb-datepicker__trigger"
+    type="button"
+    role="combobox"
+    [id]="id()"
+    [attr.aria-label]="ariaLabel()"
+    [attr.aria-expanded]="open()"
+    [attr.aria-controls]="panelId"
+    [attr.aria-haspopup]="'dialog'"
+    [disabled]="disabled()"
+    (click)="toggleOpen()"
+    (keydown)="onTriggerKeydown($event)"
+  >
+    <span
+      class="vb-datepicker__value"
+      [class.vb-datepicker__value--placeholder]="isPlaceholder()"
+      [attr.title]="displayLabel() || null"
+    >
+      {{ displayLabel() }}
+    </span>
+  </button>
+
+  @if (name()) {
+    <input type="hidden" [name]="name()" [value]="value()" />
+  }
+
+  @if (open()) {
+    <div
+      class="vb-datepicker__panel"
+      [id]="panelId"
+      role="dialog"
+      aria-modal="false"
+      [attr.aria-label]="monthTitle()"
+      [ngStyle]="panelStyle()"
+      (keydown)="onPanelKeydown($event)"
+    >
+      <div class="vb-datepicker__header">
+        <button
+          class="vb-datepicker__nav"
+          type="button"
+          aria-label="Previous month"
+          (click)="shiftMonth(-1)"
+        >
+          <span class="vb-datepicker__nav-icon vb-datepicker__nav-icon--prev" aria-hidden="true"></span>
+        </button>
+        <p class="vb-datepicker__month">{{ monthTitle() }}</p>
+        <button
+          class="vb-datepicker__nav"
+          type="button"
+          aria-label="Next month"
+          (click)="shiftMonth(1)"
+        >
+          <span class="vb-datepicker__nav-icon vb-datepicker__nav-icon--next" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="vb-datepicker__weekdays" aria-hidden="true">
+        @for (label of weekdayLabels(); track label) {
+          <span class="vb-datepicker__weekday">{{ label }}</span>
+        }
+      </div>
+
+      <div class="vb-datepicker__grid" role="grid">
+        @for (cell of dayCells(); track cell.iso) {
+          <button
+            class="vb-datepicker__day"
+            type="button"
+            role="gridcell"
+            [attr.data-iso]="cell.iso"
+            [class.vb-datepicker__day--outside]="!cell.inCurrentMonth"
+            [class.vb-datepicker__day--today]="cell.isToday"
+            [class.vb-datepicker__day--selected]="cell.isSelected"
+            [class.vb-datepicker__day--active]="cell.iso === activeIso()"
+            [disabled]="cell.disabled"
+            [attr.tabindex]="dayTabIndex(cell)"
+            [attr.aria-selected]="cell.isSelected"
+            [attr.aria-label]="cell.iso"
+            (click)="selectDay(cell)"
+            (focus)="activeIso.set(cell.iso)"
+          >
+            {{ cell.day }}
+          </button>
+        }
+      </div>
+
+      <div class="vb-datepicker__footer">
+        <button class="vb-datepicker__today" type="button" (click)="goToToday()">Today</button>
+      </div>
+    </div>
+  }
+
+  <span class="vb-datepicker__icon" aria-hidden="true"></span>
+</div>

@@ -603,8 +603,8 @@
       Wrap controls in <code>vb-form-field</code> for shared <code>label</code> /
       <code>hint</code> / <code>error</code>. Also: <code>vb-input</code>,
       <code>vb-search-field</code>, <code>vb-textarea</code>, <code>vb-select</code>,
-      <code>vb-checkbox</code>, <code>vb-toggle</code>, <code>vb-radio-group</code>, and
-      <code>vb-slider</code>.
+      <code>vb-datepicker</code>, <code>vb-checkbox</code>, <code>vb-toggle</code>,
+      <code>vb-radio-group</code>, and <code>vb-slider</code>.
     </p>
     <div class="showcase__controls showcase__controls--stack">
       <vb-form-field
@@ -686,6 +686,24 @@
         <vb-button variant="outlined" label="Validate name" (click)="validateDisplayName()" />
       </div>
     </div>
+    <div class="showcase__controls">
+      <vb-form-field
+        label="Start date"
+        forId="showcase-start-date"
+        hint="Bound as ISO YYYY-MM-DD; optional min / max clamp the selectable range."
+      >
+        <vb-datepicker
+          id="showcase-start-date"
+          [(value)]="demoStartDate"
+          placeholder="Pick a date"
+          min="2026-01-01"
+          max="2026-12-31"
+        />
+      </vb-form-field>
+    </div>
+    <p class="showcase__hint">
+      Date: <code>{{ demoStartDate() || '(empty)' }}</code>
+    </p>
     <div class="showcase__controls">
       <vb-form-field label="Role" forId="showcase-role" hint="Maps to team permissions.">
         <vb-select

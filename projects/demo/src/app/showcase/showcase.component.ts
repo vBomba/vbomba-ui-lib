@@ -10,6 +10,7 @@ import {
   VbConfirmDialogComponent,
   VbConnectionIndicatorComponent,
   VbContentRevealComponent,
+  VbDatepickerComponent,
   VbDrawerComponent,
   VbEmptyStateComponent,
   VbFormFieldComponent,
@@ -91,6 +92,7 @@ interface ShowcaseChatConversation {
     VbConfirmDialogComponent,
     VbConnectionIndicatorComponent,
     VbContentRevealComponent,
+    VbDatepickerComponent,
     VbDrawerComponent,
     VbEmptyStateComponent,
     VbFormFieldComponent,
@@ -139,6 +141,7 @@ export class ShowcaseComponent {
   protected readonly wifiEnabled = model(true);
   protected readonly autoSaveDrafts = model(false);
   protected readonly displayName = model<string>('Ada Lovelace');
+  protected readonly demoStartDate = model<string>('2026-03-15');
   protected readonly teamRole = model<string>('eng');
   protected readonly deployEnv = model<string>('dev');
   protected readonly draftNotes = model<string>('');

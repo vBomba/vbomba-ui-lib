@@ -4,6 +4,7 @@
 
 ### Added
 
+- `vb-datepicker` — themed calendar dropdown (`[(value)]` as ISO `YYYY-MM-DD`), month navigation, optional `min` / `max` / `locale`, works with `vb-form-field`.
 - `vb-form-field` — shared label / hint / error shell for form controls.
 - `vb-drawer` — side panel overlay with enter/exit motion and focus trap.
 - `vb-list-toolbar` — search / filters / actions row for data lists.

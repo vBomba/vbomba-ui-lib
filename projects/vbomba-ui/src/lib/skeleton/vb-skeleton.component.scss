@@ -12,11 +12,7 @@
 .vb-skeleton__bone {
   display: block;
   box-sizing: border-box;
-  background: color-mix(
-    in srgb,
-    var(--vb-color-surface-muted) 70%,
-    var(--vb-color-border-default)
-  );
+  background: var(--vb-color-surface-skeleton);
   border-radius: var(--vb-radius-control);
 }
 
@@ -55,9 +51,9 @@
 :host.vb-skeleton-host--animated .vb-skeleton__bone {
   background: linear-gradient(
     90deg,
-    color-mix(in srgb, var(--vb-color-surface-muted) 78%, var(--vb-color-border-default)) 0%,
-    color-mix(in srgb, var(--vb-color-surface-default) 55%, var(--vb-color-surface-muted)) 45%,
-    color-mix(in srgb, var(--vb-color-surface-muted) 78%, var(--vb-color-border-default)) 100%
+    var(--vb-color-surface-skeleton) 0%,
+    var(--vb-color-surface-skeleton-shine) 45%,
+    var(--vb-color-surface-skeleton) 100%
   );
   background-size: 200% 100%;
   animation: vb-skeleton-shimmer 1.35s var(--vb-ease-inout, ease-in-out) infinite;
@@ -76,5 +72,6 @@
 @media (prefers-reduced-motion: reduce) {
   :host.vb-skeleton-host--animated .vb-skeleton__bone {
     animation: none;
+    background: var(--vb-color-surface-skeleton);
   }
 }

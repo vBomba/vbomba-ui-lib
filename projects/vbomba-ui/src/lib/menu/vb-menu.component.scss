@@ -31,25 +31,25 @@
   max-height: min(20rem, calc(100vh - 1rem));
   overflow: auto;
   box-sizing: border-box;
-  padding: 0.35rem;
+  padding: 0.5rem;
   border: 1px solid var(--vb-color-border-glass, var(--vb-color-border-default));
   border-radius: var(--vb-radius-control);
-  background: var(--vb-color-surface-glass-strong, var(--vb-color-surface-default));
+  background: var(--vb-color-surface-overlay-glass, var(--vb-color-surface-overlay));
   color: var(--vb-color-text-primary);
   box-shadow:
-    var(--vb-color-effect-shadow-card-hover),
-    var(--vb-color-effect-glass-inset, none);
-  backdrop-filter: blur(var(--vb-color-effect-blur-strong, var(--vb-color-effect-blur, 0px)));
-  -webkit-backdrop-filter: blur(
-    var(--vb-color-effect-blur-strong, var(--vb-color-effect-blur, 0px))
-  );
+    var(--vb-color-effect-shadow-overlay, var(--vb-color-effect-shadow-card)),
+    var(--vb-color-effect-glass-inset-strong, var(--vb-color-effect-glass-inset, none));
+  backdrop-filter: blur(var(--vb-color-effect-blur-strong, var(--vb-color-effect-blur, 0px)))
+    saturate(1.2);
+  -webkit-backdrop-filter: blur(var(--vb-color-effect-blur-strong, var(--vb-color-effect-blur, 0px)))
+    saturate(1.2);
   animation: vb-menu-panel-in var(--vb-motion-fast, 160ms) var(--vb-ease-out, ease) both;
 }
 
 .vb-menu__divider {
   height: 1px;
-  margin: 0.3rem 0.4rem;
-  background: var(--vb-color-border-default);
+  margin: 0.35rem 0.45rem;
+  background: color-mix(in srgb, var(--vb-color-border-glass, var(--vb-color-border-default)) 70%, transparent);
 }
 
 .vb-menu__item {
@@ -65,6 +65,9 @@
   background: transparent;
   color: var(--vb-color-text-primary);
   font: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
   text-align: left;
   cursor: pointer;
   transition:
@@ -76,8 +79,12 @@
 .vb-menu__item--active,
 .vb-menu__item:focus-visible {
   outline: none;
-  background: color-mix(in srgb, var(--vb-color-action-primary) 9%, var(--vb-color-surface-muted));
+  background: color-mix(in srgb, var(--vb-color-action-primary) 9%, transparent);
   color: var(--vb-color-action-primary-strong);
+}
+
+.vb-menu__item:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--vb-color-effect-ring-focus);
 }
 
 .vb-menu__item--danger {
@@ -87,11 +94,7 @@
 .vb-menu__item--danger:hover,
 .vb-menu__item--danger.vb-menu__item--active,
 .vb-menu__item--danger:focus-visible {
-  background: color-mix(
-    in srgb,
-    var(--vb-color-action-destructive) 12%,
-    var(--vb-color-surface-muted)
-  );
+  background: color-mix(in srgb, var(--vb-color-action-destructive) 10%, transparent);
   color: var(--vb-color-action-destructive);
 }
 
@@ -146,5 +149,12 @@
 @media (prefers-reduced-motion: reduce) {
   .vb-menu__panel {
     animation-duration: 1ms;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .vb-menu__panel {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
 }

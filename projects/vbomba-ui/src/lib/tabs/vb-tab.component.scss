@@ -16,7 +16,8 @@
   user-select: none;
   transition:
     background-color 160ms ease,
-    color 160ms ease;
+    color 160ms ease,
+    border-color 160ms ease;
 }
 
 .vb-tab__icon {
@@ -30,12 +31,16 @@
 
 .vb-tab--active {
   color: var(--vb-color-text-primary);
-  background: color-mix(in srgb, var(--vb-color-surface-muted) 50%, transparent);
+  background: var(--vb-color-surface-muted);
 }
 
 .vb-tab:not(.vb-tab--disabled):hover {
   color: var(--vb-color-text-primary);
-  background: color-mix(in srgb, var(--vb-color-surface-muted) 35%, transparent);
+  background: color-mix(
+    in srgb,
+    var(--vb-color-surface-muted) 72%,
+    var(--vb-color-surface-default)
+  );
 }
 
 .vb-tab:focus-visible {
@@ -48,24 +53,28 @@
   opacity: 0.5;
 }
 
-/* Rectangular folder tabs on vb-card — overlap the card top border. */
+/* Folder tabs on vb-card — active opens into the body and covers its top border. */
 :host-context(.vb-card__tabs) .vb-tab {
   box-sizing: border-box;
-  min-height: unset;
-  padding: 0.28rem 0.62rem 0.34rem;
+  height: 1.65rem;
+  min-height: 1.65rem;
+  padding: 0 0.7rem;
   border-radius: var(--vb-radius-input) var(--vb-radius-input) 0 0 !important;
   border-top-left-radius: var(--vb-radius-input) !important;
   border-top-right-radius: var(--vb-radius-input) !important;
   border-bottom-left-radius: 0 !important;
   border-bottom-right-radius: 0 !important;
-  background: color-mix(in srgb, var(--vb-color-surface-muted) 65%, transparent);
-  border: 1px solid var(--vb-color-border-default);
-  border-bottom-width: 1px;
-  border-bottom-style: solid;
-  border-bottom-color: var(--vb-color-border-default);
+  background: color-mix(in srgb, var(--vb-color-surface-muted) 88%, transparent);
+  border: 1px solid var(--vb-color-border-glass, var(--vb-color-border-default));
   color: var(--vb-color-text-muted);
   position: relative;
-  transition: color 120ms ease;
+  z-index: 1;
+  /* Share the body top hairline — avoids a double rule under inactive tabs. */
+  margin-bottom: -1px;
+  transition:
+    color 140ms ease,
+    background-color 140ms ease,
+    border-color 140ms ease;
 }
 
 :host-context(.vb-card__tabs):host:not(:first-child) .vb-tab {
@@ -73,19 +82,55 @@
 }
 
 :host-context(.vb-card__tabs) .vb-tab:not(.vb-tab--disabled):hover {
-  background: color-mix(in srgb, var(--vb-color-surface-muted) 82%, transparent);
+  background: color-mix(
+    in srgb,
+    var(--vb-color-action-primary) 16%,
+    var(--vb-color-surface-muted)
+  );
+  border-color: color-mix(
+    in srgb,
+    var(--vb-color-action-primary) 40%,
+    var(--vb-color-border-glass, var(--vb-color-border-default))
+  );
   color: var(--vb-color-text-primary);
-  z-index: 1;
+  z-index: 2;
 }
 
-:host-context(.vb-card__tabs) .vb-tab--active {
+:host-context(.vb-card__tabs) .vb-tab:not(.vb-tab--disabled):hover .vb-tab__icon {
+  color: var(--vb-color-action-primary);
+}
+
+:host-context(.vb-card__tabs) .vb-tab--active,
+:host-context(.vb-card__tabs) .vb-tab--active:hover {
   color: var(--vb-color-text-primary);
   font-weight: 600;
   background: var(--vb-color-surface-default);
-  border-bottom-color: var(--vb-color-surface-default);
+  border-color: var(--vb-color-border-glass, var(--vb-color-border-default));
+  border-bottom-color: transparent;
+  border-bottom-width: 0;
+  /* Sit 1px onto .vb-card__body top border and paint over it. */
   margin-bottom: -1px;
-  padding-bottom: calc(0.34rem + 1px);
-  z-index: 3;
+  padding-bottom: 1px;
+  backdrop-filter: blur(var(--vb-color-effect-blur, 0px));
+  -webkit-backdrop-filter: blur(var(--vb-color-effect-blur, 0px));
+  z-index: 4;
+}
+
+/* Dense bridge — translucent fill alone still lets the body hairline show through. */
+:host-context(.vb-card__tabs) .vb-tab--active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3px;
+  background: color-mix(
+    in srgb,
+    var(--vb-color-surface-default) 55%,
+    var(--vb-color-surface-overlay)
+  );
+  pointer-events: none;
+  z-index: 0;
 }
 
 :host-context(.vb-card__tabs) .vb-tab:focus-visible {

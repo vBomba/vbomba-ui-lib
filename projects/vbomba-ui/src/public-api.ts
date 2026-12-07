@@ -15,6 +15,7 @@ export * from './lib/chip/vb-chip.component';
 export * from './lib/confirm-dialog/vb-confirm-dialog.component';
 export * from './lib/connection-indicator/vb-connection-indicator.component';
 export * from './lib/content-reveal/vb-content-reveal.component';
+export * from './lib/datepicker/vb-datepicker.component';
 export * from './lib/drawer/vb-drawer.component';
 export * from './lib/empty-state/vb-empty-state.component';
 export * from './lib/form-field/vb-form-field.component';

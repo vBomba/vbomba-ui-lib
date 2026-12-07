@@ -91,6 +91,32 @@
   --vb-color-surface-elevated: rgba(var(--vb-palette-glass-rgb), 0.74);
   --vb-color-surface-glass: rgba(var(--vb-palette-glass-rgb), 0.48);
   --vb-color-surface-glass-strong: rgba(var(--vb-palette-glass-rgb), 0.7);
+  /* Opaque placeholders — must stay readable on frosted card surfaces. */
+  --vb-color-surface-skeleton: color-mix(
+    in srgb,
+    var(--vb-palette-ink-900) 20%,
+    var(--vb-palette-mist-200)
+  );
+  --vb-color-surface-skeleton-shine: color-mix(
+    in srgb,
+    var(--vb-palette-white) 48%,
+    var(--vb-palette-mist-100)
+  );
+  /* Portaled menus/select/datepicker — theme via token (encapsulation-safe). */
+  --vb-color-surface-overlay: color-mix(
+    in srgb,
+    var(--vb-color-surface-elevated) 22%,
+    var(--vb-palette-white)
+  );
+  /* Frosted panel fill — translucent so backdrop-filter can read. */
+  --vb-color-surface-overlay-glass: color-mix(in srgb, var(--vb-palette-white) 60%, transparent);
+  --vb-color-effect-shadow-overlay:
+    0 1px 2px rgba(var(--vb-palette-shadow-rgb), 0.05),
+    0 12px 32px rgba(var(--vb-palette-shadow-rgb), 0.1),
+    0 0 0 1px color-mix(in srgb, var(--vb-color-border-glass) 75%, transparent);
+  --vb-color-effect-glass-inset-strong:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.28);
 
   --vb-color-text-primary: var(--vb-palette-ink-900);
   --vb-color-text-muted: var(--vb-palette-ink-600);
@@ -178,6 +204,29 @@ body.app-light-theme {
   --vb-color-surface-glass: rgba(var(--vb-palette-glass-rgb), 0.48);
   --vb-color-surface-glass-strong: rgba(var(--vb-palette-glass-rgb), 0.7);
   --vb-color-surface-input: rgba(var(--vb-palette-glass-rgb), 0.55);
+  --vb-color-surface-skeleton: color-mix(
+    in srgb,
+    var(--vb-palette-ink-900) 20%,
+    var(--vb-palette-mist-200)
+  );
+  --vb-color-surface-skeleton-shine: color-mix(
+    in srgb,
+    var(--vb-palette-white) 48%,
+    var(--vb-palette-mist-100)
+  );
+  --vb-color-surface-overlay: color-mix(
+    in srgb,
+    var(--vb-color-surface-elevated) 22%,
+    var(--vb-palette-white)
+  );
+  --vb-color-surface-overlay-glass: color-mix(in srgb, var(--vb-palette-white) 60%, transparent);
+  --vb-color-effect-shadow-overlay:
+    0 1px 2px rgba(var(--vb-palette-shadow-rgb), 0.05),
+    0 12px 32px rgba(var(--vb-palette-shadow-rgb), 0.1),
+    0 0 0 1px color-mix(in srgb, var(--vb-color-border-glass) 75%, transparent);
+  --vb-color-effect-glass-inset-strong:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.28);
 
   --vb-color-text-primary: var(--vb-palette-ink-900);
   --vb-color-text-muted: var(--vb-palette-ink-600);
@@ -254,6 +303,30 @@ body.app-dark-theme {
   --vb-color-surface-elevated: rgba(var(--vb-palette-night-700-rgb), 0.7);
   --vb-color-surface-glass: rgba(var(--vb-palette-night-800-rgb), 0.45);
   --vb-color-surface-glass-strong: rgba(var(--vb-palette-night-700-rgb), 0.74);
+  --vb-color-surface-skeleton: var(--vb-palette-night-border);
+  --vb-color-surface-skeleton-shine: color-mix(
+    in srgb,
+    var(--vb-palette-night-700) 58%,
+    var(--vb-palette-night-text-muted) 42%
+  );
+  /* Lifted above night canvas / card frost so portaled lists stay readable. */
+  --vb-color-surface-overlay: color-mix(
+    in srgb,
+    var(--vb-palette-night-700) 70%,
+    var(--vb-palette-night-border) 30%
+  );
+  --vb-color-surface-overlay-glass: color-mix(
+    in srgb,
+    var(--vb-palette-night-700) 58%,
+    transparent
+  );
+  --vb-color-effect-shadow-overlay:
+    0 1px 2px rgba(0, 0, 0, 0.28),
+    0 14px 36px rgba(0, 0, 0, 0.34),
+    0 0 0 1px color-mix(in srgb, var(--vb-color-border-glass) 80%, transparent);
+  --vb-color-effect-glass-inset-strong:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06);
 
   --vb-color-text-primary: #e6edf1;
   --vb-color-text-muted: var(--vb-palette-night-text-muted);
@@ -309,6 +382,20 @@ body.app-dark-theme {
     --vb-color-surface-glass: var(--vb-palette-white);
     --vb-color-surface-glass-strong: var(--vb-palette-white);
     --vb-color-surface-input: var(--vb-palette-mist-50);
+    --vb-color-surface-skeleton: color-mix(
+      in srgb,
+      var(--vb-palette-ink-900) 20%,
+      var(--vb-palette-mist-200)
+    );
+    --vb-color-surface-skeleton-shine: color-mix(
+      in srgb,
+      var(--vb-palette-white) 48%,
+      var(--vb-palette-mist-100)
+    );
+    --vb-color-surface-overlay: var(--vb-palette-white);
+    --vb-color-surface-overlay-glass: var(--vb-palette-white);
+    --vb-color-effect-shadow-overlay: var(--vb-color-effect-shadow-card);
+    --vb-color-effect-glass-inset-strong: none;
     --vb-color-border-default: var(--vb-palette-neutral-300);
     --vb-color-border-glass: var(--vb-palette-neutral-300);
     --vb-color-effect-blur: 0px;
@@ -332,6 +419,20 @@ body.app-dark-theme {
     --vb-color-surface-glass: var(--vb-palette-night-800);
     --vb-color-surface-glass-strong: var(--vb-palette-night-800);
     --vb-color-surface-input: color-mix(in srgb, var(--vb-palette-night-700) 62%, var(--vb-palette-night-800) 38%);
+    --vb-color-surface-skeleton: var(--vb-palette-night-border);
+    --vb-color-surface-skeleton-shine: color-mix(
+      in srgb,
+      var(--vb-palette-night-700) 58%,
+      var(--vb-palette-night-text-muted) 42%
+    );
+    --vb-color-surface-overlay: color-mix(
+      in srgb,
+      var(--vb-palette-night-700) 70%,
+      var(--vb-palette-night-border) 30%
+    );
+    --vb-color-surface-overlay-glass: var(--vb-palette-night-700);
+    --vb-color-effect-shadow-overlay: var(--vb-color-effect-shadow-card);
+    --vb-color-effect-glass-inset-strong: none;
     --vb-color-border-default: var(--vb-palette-night-border);
     --vb-color-border-glass: var(--vb-palette-night-border);
     --vb-color-effect-blur: 0px;
