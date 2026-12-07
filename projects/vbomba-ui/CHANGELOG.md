@@ -1,10 +1,25 @@
 # Changelog
 
+## 0.6.0
+
+### Added
+
+- `vb-datepicker` — themed calendar dropdown (`[(value)]` as ISO `YYYY-MM-DD`), month navigation, keyboard support, optional `min` / `max` / `locale`, works with `vb-form-field`.
+- Overlay glass tokens (`--vb-color-surface-overlay-glass`, stronger glass inset / overlay shadow) for frosted panels.
+
+### Changed
+
+- Select, menu, and datepicker panels portal to `document.body` with flip positioning so they escape `backdrop-filter` containing blocks.
+- `vb-menu` uses translucent glass fill, blur + saturate, dual rim, glass hover/divider, and softer overlay shadow.
+- Chat message bubbles use denser frosted glass instead of opaque overlay.
+- Card folder tabs: active tab covers the body top border; stronger inactive hover.
+- `vb-toggle` restyled for the glass theme (frosted track, solid white thumb, primary on-state).
+- Shell nested nav: quieter active-path ancestors; denser skeleton contrast; chatbot article frost.
+
 ## 0.5.0
 
 ### Added
 
-- `vb-datepicker` — themed calendar dropdown (`[(value)]` as ISO `YYYY-MM-DD`), month navigation, optional `min` / `max` / `locale`, works with `vb-form-field`.
 - `vb-form-field` — shared label / hint / error shell for form controls.
 - `vb-drawer` — side panel overlay with enter/exit motion and focus trap.
 - `vb-list-toolbar` — search / filters / actions row for data lists.

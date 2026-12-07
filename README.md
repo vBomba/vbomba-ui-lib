@@ -42,11 +42,11 @@ Then publish from `dist/vbomba-ui` (or via your release pipeline).
 
 See `projects/vbomba-ui/README.md` for install, theme setup (SCSS + `VbThemeService.init()` + Boxicons), and component usage.
 
-Recent library surface highlights (see `projects/vbomba-ui/CHANGELOG.md` for `0.5.0`):
+Recent library surface highlights (see `projects/vbomba-ui/CHANGELOG.md` for `0.6.0`):
 
+- Forms: `vb-datepicker`, shared `vb-form-field` shell around inputs/select/textarea/search.
 - Layout chrome: page header, breadcrumb, list toolbar, skeleton / content-reveal.
-- Overlays: popup, drawer, confirm dialog, menu, toast stack with enter/leave motion.
-- Forms: shared `vb-form-field` shell around inputs/select/textarea/search.
+- Overlays: popup, drawer, confirm dialog, frosted menu, toast stack with enter/leave motion.
 - Frosted glass theme tokens (light/dark), chatbot streaming UX, shell main-loader.
 
 ## Tests
